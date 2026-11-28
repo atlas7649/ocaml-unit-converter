@@ -32,6 +32,7 @@ A small, type-safe library for converting between different physical units.
 - Density conversion (Kilograms/Cubic Meter, Grams/Cubic Centimeter, Pounds/Cubic Foot, Pounds/US Gallon)
 - Voltage conversion (Volts, Millivolts, Microvolts, Nanovolts, Kilovolts, Megavolts, Gigavolts)
 - Current conversion (Amperes, Milliamperes, Microamperes, Nanoamperes, Kiloamperes, Megaamperes, Gigaamperes)
+- Capacitance conversion (Farads, Millifarads, Microfarads, Nanofarads, Picofarads, Kilofarads, Megafarads)
 
 ## Setup
 

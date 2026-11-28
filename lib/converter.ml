@@ -696,3 +696,33 @@ let to_amperes = function
 
 let convert_current value from_unit to_unit =
   convert_linear value from_unit to_unit to_amperes to_amperes
+
+type capacitance_unit =
+  | Farad
+  | Millifarad
+  | Microfarad
+  | Nanofarad
+  | Picofarad
+  | Kilofarad
+  | Megafarad
+
+let capacitance_unit_to_string = function
+  | Farad -> "farads"
+  | Millifarad -> "millifarads"
+  | Microfarad -> "microfarads"
+  | Nanofarad -> "nanofarads"
+  | Picofarad -> "picofarads"
+  | Kilofarad -> "kilofarads"
+  | Megafarad -> "megafarads"
+
+let to_farads = function
+  | Farad -> 1.0
+  | Millifarad -> 0.001
+  | Microfarad -> 1e-6
+  | Nanofarad -> 1e-9
+  | Picofarad -> 1e-12
+  | Kilofarad -> 1000.0
+  | Megafarad -> 1000000.0
+
+let convert_capacitance value from_unit to_unit =
+  convert_linear value from_unit to_unit to_farads to_farads

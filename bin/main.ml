@@ -247,6 +247,17 @@ let run_test_current () =
   let v4 = 1.0 in
   print_conv v4 Gigaampere Megaampere (convert_current v4 Gigaampere Megaampere) current_unit_to_string
 
+let run_test_capacitance () =
+  Printf.printf "\n--- Capacitance Conversions ---\n";
+  let v = 1.0 in
+  print_conv v Farad Millifarad (convert_capacitance v Farad Millifarad) capacitance_unit_to_string;
+  let v2 = 1.0 in
+  print_conv v2 Microfarad Nanofarad (convert_capacitance v2 Microfarad Nanofarad) capacitance_unit_to_string;
+  let v3 = 1000000000000.0 in
+  print_conv v3 Picofarad Farad (convert_capacitance v3 Picofarad Farad) capacitance_unit_to_string;
+  let v4 = 1.0 in
+  print_conv v4 Kilofarad Megafarad (convert_capacitance v4 Kilofarad Megafarad) capacitance_unit_to_string
+
 let () = 
   run_test_length ();
   run_test_temp ();
@@ -276,4 +287,5 @@ let () =
   run_test_angular_velocity ();
   run_test_density ();
   run_test_voltage ();
-  run_test_current ()
+  run_test_current ();
+  run_test_capacitance ()

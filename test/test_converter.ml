@@ -80,6 +80,9 @@ let () =
   assert_conv "voltage gv->kv" 1.0 Gigavolt Kilovolt convert_voltage 1000.0;
   assert_conv "current a->ma" 1.0 Ampere Milliampere convert_current 1000.0;
   assert_conv "current ka->a" 1.0 Kiloampere Ampere convert_current 1000.0;
+  assert_conv "capacitance f->mf" 1.0 Farad Millifarad convert_capacitance 1000.0;
+  assert_conv "capacitance uf->nf" 1.0 Microfarad Nanofarad convert_capacitance 1000.0;
+  assert_conv "capacitance pf->f" 1000000000000.0 Picofarad Farad convert_capacitance 1.0;
 
   roundtrip "length" convert_length [Meter; Kilometer; Foot; Mile; Yard; NauticalMile; Inch; Millimeter; Centimeter; Decimeter; Micrometer; Nanometer] 42.0;
   roundtrip "temperature" convert_temp [Celsius; Fahrenheit; Kelvin; Rankine] 42.0;
@@ -110,5 +113,6 @@ let () =
   roundtrip "density" convert_density [KilogramPerCubicMeter; GramPerCubicCentimeter; PoundPerCubicFoot; PoundPerUSGallon] 42.0;
   roundtrip "voltage" convert_voltage [Volt; Millivolt; Microvolt; Nanovolt; Kilovolt; Megavolt; Gigavolt] 42.0;
   roundtrip "current" convert_current [Ampere; Milliampere; Microampere; Nanoampere; Kiloampere; Megaampere; Gigaampere] 42.0;
+  roundtrip "capacitance" convert_capacitance [Farad; Millifarad; Microfarad; Nanofarad; Picofarad; Kilofarad; Megafarad] 42.0;
 
   print_endline "All conversion tests passed."
