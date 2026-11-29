@@ -83,6 +83,10 @@ let () =
   assert_conv "capacitance f->mf" 1.0 Farad Millifarad convert_capacitance 1000.0;
   assert_conv "capacitance uf->nf" 1.0 Microfarad Nanofarad convert_capacitance 1000.0;
   assert_conv "capacitance pf->f" 1000000000000.0 Picofarad Farad convert_capacitance 1.0;
+  assert_conv "inductance h->mh" 1.0 Henry Millihenry convert_inductance 1000.0;
+  assert_conv "inductance kh->h" 1.0 Kilohenry Henry convert_inductance 1000.0;
+  assert_conv "inductance mh->uh" 1.0 Millihenry Microhenry convert_inductance 1000.0;
+  assert_conv "inductance gh->mh" 1.0 Gigahenry Megahenry convert_inductance 1000.0;
 
   roundtrip "length" convert_length [Meter; Kilometer; Foot; Mile; Yard; NauticalMile; Inch; Millimeter; Centimeter; Decimeter; Micrometer; Nanometer] 42.0;
   roundtrip "temperature" convert_temp [Celsius; Fahrenheit; Kelvin; Rankine] 42.0;
@@ -114,5 +118,6 @@ let () =
   roundtrip "voltage" convert_voltage [Volt; Millivolt; Microvolt; Nanovolt; Kilovolt; Megavolt; Gigavolt] 42.0;
   roundtrip "current" convert_current [Ampere; Milliampere; Microampere; Nanoampere; Kiloampere; Megaampere; Gigaampere] 42.0;
   roundtrip "capacitance" convert_capacitance [Farad; Millifarad; Microfarad; Nanofarad; Picofarad; Kilofarad; Megafarad] 42.0;
+  roundtrip "inductance" convert_inductance [Henry; Millihenry; Microhenry; Nanohenry; Picohenry; Kilohenry; Megahenry; Gigahenry] 42.0;
 
   print_endline "All conversion tests passed."

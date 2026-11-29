@@ -33,6 +33,7 @@ A small, type-safe library for converting between different physical units.
 - Voltage conversion (Volts, Millivolts, Microvolts, Nanovolts, Kilovolts, Megavolts, Gigavolts)
 - Current conversion (Amperes, Milliamperes, Microamperes, Nanoamperes, Kiloamperes, Megaamperes, Gigaamperes)
 - Capacitance conversion (Farads, Millifarads, Microfarads, Nanofarads, Picofarads, Kilofarads, Megafarads)
+- Inductance conversion (Henries, Millihenries, Microhenries, Nanohenries, Picohenries, Kilohenries, Megahenries, Gigahenries)
 
 ## Setup
 

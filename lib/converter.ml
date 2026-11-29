@@ -726,3 +726,36 @@ let to_farads = function
 
 let convert_capacitance value from_unit to_unit =
   convert_linear value from_unit to_unit to_farads to_farads
+
+type inductance_unit =
+  | Henry
+  | Millihenry
+  | Microhenry
+  | Nanohenry
+  | Picohenry
+  | Kilohenry
+  | Megahenry
+  | Gigahenry
+
+let inductance_unit_to_string = function
+  | Henry -> "henries"
+  | Millihenry -> "millihenries"
+  | Microhenry -> "microhenries"
+  | Nanohenry -> "nanohenries"
+  | Picohenry -> "picohenries"
+  | Kilohenry -> "kilohenries"
+  | Megahenry -> "megahenries"
+  | Gigahenry -> "gigahenries"
+
+let to_henries = function
+  | Henry -> 1.0
+  | Millihenry -> 0.001
+  | Microhenry -> 1e-6
+  | Nanohenry -> 1e-9
+  | Picohenry -> 1e-12
+  | Kilohenry -> 1000.0
+  | Megahenry -> 1000000.0
+  | Gigahenry -> 1000000000.0
+
+let convert_inductance value from_unit to_unit =
+  convert_linear value from_unit to_unit to_henries to_henries

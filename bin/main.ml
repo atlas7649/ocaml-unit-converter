@@ -258,6 +258,17 @@ let run_test_capacitance () =
   let v4 = 1.0 in
   print_conv v4 Kilofarad Megafarad (convert_capacitance v4 Kilofarad Megafarad) capacitance_unit_to_string
 
+let run_test_inductance () =
+  Printf.printf "\n--- Inductance Conversions ---\n";
+  let v = 1.0 in
+  print_conv v Henry Millihenry (convert_inductance v Henry Millihenry) inductance_unit_to_string;
+  let v2 = 1.0 in
+  print_conv v2 Kilohenry Henry (convert_inductance v2 Kilohenry Henry) inductance_unit_to_string;
+  let v3 = 1.0 in
+  print_conv v3 Millihenry Microhenry (convert_inductance v3 Millihenry Microhenry) inductance_unit_to_string;
+  let v4 = 1.0 in
+  print_conv v4 Gigahenry Megahenry (convert_inductance v4 Gigahenry Megahenry) inductance_unit_to_string
+
 let () = 
   run_test_length ();
   run_test_temp ();
@@ -288,4 +299,5 @@ let () =
   run_test_density ();
   run_test_voltage ();
   run_test_current ();
-  run_test_capacitance ()
+  run_test_capacitance ();
+  run_test_inductance ()
