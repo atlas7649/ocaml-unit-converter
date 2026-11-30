@@ -87,6 +87,18 @@ let () =
   assert_conv "inductance kh->h" 1.0 Kilohenry Henry convert_inductance 1000.0;
   assert_conv "inductance mh->uh" 1.0 Millihenry Microhenry convert_inductance 1000.0;
   assert_conv "inductance gh->mh" 1.0 Gigahenry Megahenry convert_inductance 1000.0;
+  assert_conv "charge ah->c" 1.0 AmpereHour Coulomb convert_charge 3600.0;
+  assert_conv "charge c->mc" 1.0 Coulomb Millicoulomb convert_charge 1000.0;
+  assert_conv "charge mah->c" 1.0 MilliampereHour Coulomb convert_charge 3.6;
+  assert_conv "charge kc->c" 1.0 Kilocoulomb Coulomb convert_charge 1000.0;
+  assert_conv "conductance s->ms" 1.0 Siemens Millisiemens convert_conductance 1000.0;
+  assert_conv "conductance mho->s" 1.0 Mho Siemens convert_conductance 1.0;
+  assert_conv "conductance ks->s" 1.0 Kilosiemens Siemens convert_conductance 1000.0;
+  assert_conv "conductance s->us" 1.0 Siemens Microsiemens convert_conductance 1000000.0;
+  assert_conv "magflux w->mx" 1.0 Weber Maxwell convert_magnetic_flux 100000000.0;
+  assert_conv "magflux w->mw" 1.0 Weber Milliweber convert_magnetic_flux 1000.0;
+  assert_conv "magflux kw->w" 1.0 Kiloweber Weber convert_magnetic_flux 1000.0;
+  assert_conv "magflux mx->w" 100000000.0 Maxwell Weber convert_magnetic_flux 1.0;
 
   roundtrip "length" convert_length [Meter; Kilometer; Foot; Mile; Yard; NauticalMile; Inch; Millimeter; Centimeter; Decimeter; Micrometer; Nanometer] 42.0;
   roundtrip "temperature" convert_temp [Celsius; Fahrenheit; Kelvin; Rankine] 42.0;
@@ -119,5 +131,8 @@ let () =
   roundtrip "current" convert_current [Ampere; Milliampere; Microampere; Nanoampere; Kiloampere; Megaampere; Gigaampere] 42.0;
   roundtrip "capacitance" convert_capacitance [Farad; Millifarad; Microfarad; Nanofarad; Picofarad; Kilofarad; Megafarad] 42.0;
   roundtrip "inductance" convert_inductance [Henry; Millihenry; Microhenry; Nanohenry; Picohenry; Kilohenry; Megahenry; Gigahenry] 42.0;
+  roundtrip "charge" convert_charge [Coulomb; Millicoulomb; Microcoulomb; Nanocoulomb; Picocoulomb; Kilocoulomb; Megacoulomb; Gigacoulomb; AmpereHour; MilliampereHour] 42.0;
+  roundtrip "conductance" convert_conductance [Siemens; Millisiemens; Microsiemens; Nanosiemens; Kilosiemens; Megasiemens; Gigasiemens; Mho] 42.0;
+  roundtrip "magnetic flux" convert_magnetic_flux [Weber; Milliweber; Microweber; Nanoweber; Kiloweber; Megaweber; Gigaweber; Maxwell] 42.0;
 
   print_endline "All conversion tests passed."

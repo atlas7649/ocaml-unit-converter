@@ -34,6 +34,9 @@ A small, type-safe library for converting between different physical units.
 - Current conversion (Amperes, Milliamperes, Microamperes, Nanoamperes, Kiloamperes, Megaamperes, Gigaamperes)
 - Capacitance conversion (Farads, Millifarads, Microfarads, Nanofarads, Picofarads, Kilofarads, Megafarads)
 - Inductance conversion (Henries, Millihenries, Microhenries, Nanohenries, Picohenries, Kilohenries, Megahenries, Gigahenries)
+- Charge conversion (Coulombs, Millicoulombs, Microcoulombs, Nanocoulombs, Picocoulombs, Kilocoulombs, Megacoulombs, Gigacoulombs, Ampere-hours)
+- Conductance conversion (Siemens, Millisiemens, Microsiemens, Nanosiemens, Kilosiemens, Megasiemens, Gigasiemens, Mhos)
+- Magnetic flux conversion (Webers, Milliwebers, Microwebers, Nanowebers, Kilowebers, Megawebers, Gigawebers, Maxwells)
 
 ## Setup
 

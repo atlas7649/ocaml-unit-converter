@@ -759,3 +759,108 @@ let to_henries = function
 
 let convert_inductance value from_unit to_unit =
   convert_linear value from_unit to_unit to_henries to_henries
+
+type charge_unit =
+  | Coulomb
+  | Millicoulomb
+  | Microcoulomb
+  | Nanocoulomb
+  | Picocoulomb
+  | Kilocoulomb
+  | Megacoulomb
+  | Gigacoulomb
+  | AmpereHour
+  | MilliampereHour
+
+let charge_unit_to_string = function
+  | Coulomb -> "coulombs"
+  | Millicoulomb -> "millicoulombs"
+  | Microcoulomb -> "microcoulombs"
+  | Nanocoulomb -> "nanocoulombs"
+  | Picocoulomb -> "picocoulombs"
+  | Kilocoulomb -> "kilocoulombs"
+  | Megacoulomb -> "megacoulombs"
+  | Gigacoulomb -> "gigacoulombs"
+  | AmpereHour -> "ampere-hours"
+  | MilliampereHour -> "milliampere-hours"
+
+let to_coulombs = function
+  | Coulomb -> 1.0
+  | Millicoulomb -> 0.001
+  | Microcoulomb -> 1e-6
+  | Nanocoulomb -> 1e-9
+  | Picocoulomb -> 1e-12
+  | Kilocoulomb -> 1000.0
+  | Megacoulomb -> 1000000.0
+  | Gigacoulomb -> 1000000000.0
+  | AmpereHour -> 3600.0
+  | MilliampereHour -> 3.6
+
+let convert_charge value from_unit to_unit =
+  convert_linear value from_unit to_unit to_coulombs to_coulombs
+
+type conductance_unit =
+  | Siemens
+  | Millisiemens
+  | Microsiemens
+  | Nanosiemens
+  | Kilosiemens
+  | Megasiemens
+  | Gigasiemens
+  | Mho
+
+let conductance_unit_to_string = function
+  | Siemens -> "siemens"
+  | Millisiemens -> "millisiemens"
+  | Microsiemens -> "microsiemens"
+  | Nanosiemens -> "nanosiemens"
+  | Kilosiemens -> "kilosiemens"
+  | Megasiemens -> "megasiemens"
+  | Gigasiemens -> "gigasiemens"
+  | Mho -> "mhos"
+
+let to_siemens = function
+  | Siemens -> 1.0
+  | Millisiemens -> 0.001
+  | Microsiemens -> 1e-6
+  | Nanosiemens -> 1e-9
+  | Kilosiemens -> 1000.0
+  | Megasiemens -> 1000000.0
+  | Gigasiemens -> 1000000000.0
+  | Mho -> 1.0
+
+let convert_conductance value from_unit to_unit =
+  convert_linear value from_unit to_unit to_siemens to_siemens
+
+type magnetic_flux_unit =
+  | Weber
+  | Milliweber
+  | Microweber
+  | Nanoweber
+  | Kiloweber
+  | Megaweber
+  | Gigaweber
+  | Maxwell
+
+let magnetic_flux_unit_to_string = function
+  | Weber -> "webers"
+  | Milliweber -> "milliwebers"
+  | Microweber -> "microwebers"
+  | Nanoweber -> "nanowebers"
+  | Kiloweber -> "kilowebers"
+  | Megaweber -> "megawebers"
+  | Gigaweber -> "gigawebers"
+  | Maxwell -> "maxwells"
+
+let to_webers = function
+  | Weber -> 1.0
+  | Milliweber -> 0.001
+  | Microweber -> 1e-6
+  | Nanoweber -> 1e-9
+  | Kiloweber -> 1000.0
+  | Megaweber -> 1000000.0
+  | Gigaweber -> 1000000000.0
+  | Maxwell -> 1e-8
+
+let convert_magnetic_flux value from_unit to_unit =
+  convert_linear value from_unit to_unit to_webers to_webers

@@ -269,6 +269,39 @@ let run_test_inductance () =
   let v4 = 1.0 in
   print_conv v4 Gigahenry Megahenry (convert_inductance v4 Gigahenry Megahenry) inductance_unit_to_string
 
+let run_test_charge () =
+  Printf.printf "\n--- Charge Conversions ---\n";
+  let v = 1.0 in
+  print_conv v AmpereHour Coulomb (convert_charge v AmpereHour Coulomb) charge_unit_to_string;
+  let v2 = 1.0 in
+  print_conv v2 Coulomb Millicoulomb (convert_charge v2 Coulomb Millicoulomb) charge_unit_to_string;
+  let v3 = 1.0 in
+  print_conv v3 MilliampereHour Coulomb (convert_charge v3 MilliampereHour Coulomb) charge_unit_to_string;
+  let v4 = 1.0 in
+  print_conv v4 Kilocoulomb Coulomb (convert_charge v4 Kilocoulomb Coulomb) charge_unit_to_string
+
+let run_test_conductance () =
+  Printf.printf "\n--- Conductance Conversions ---\n";
+  let v = 1.0 in
+  print_conv v Siemens Millisiemens (convert_conductance v Siemens Millisiemens) conductance_unit_to_string;
+  let v2 = 1.0 in
+  print_conv v2 Mho Siemens (convert_conductance v2 Mho Siemens) conductance_unit_to_string;
+  let v3 = 1.0 in
+  print_conv v3 Kilosiemens Siemens (convert_conductance v3 Kilosiemens Siemens) conductance_unit_to_string;
+  let v4 = 1.0 in
+  print_conv v4 Siemens Microsiemens (convert_conductance v4 Siemens Microsiemens) conductance_unit_to_string
+
+let run_test_magnetic_flux () =
+  Printf.printf "\n--- Magnetic Flux Conversions ---\n";
+  let v = 1.0 in
+  print_conv v Weber Maxwell (convert_magnetic_flux v Weber Maxwell) magnetic_flux_unit_to_string;
+  let v2 = 1.0 in
+  print_conv v2 Weber Milliweber (convert_magnetic_flux v2 Weber Milliweber) magnetic_flux_unit_to_string;
+  let v3 = 1.0 in
+  print_conv v3 Kiloweber Weber (convert_magnetic_flux v3 Kiloweber Weber) magnetic_flux_unit_to_string;
+  let v4 = 1.0 in
+  print_conv v4 Maxwell Weber (convert_magnetic_flux v4 Maxwell Weber) magnetic_flux_unit_to_string
+
 let () = 
   run_test_length ();
   run_test_temp ();
@@ -300,4 +333,7 @@ let () =
   run_test_voltage ();
   run_test_current ();
   run_test_capacitance ();
-  run_test_inductance ()
+  run_test_inductance ();
+  run_test_charge ();
+  run_test_conductance ();
+  run_test_magnetic_flux ()
