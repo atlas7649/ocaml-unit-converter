@@ -99,6 +99,11 @@ let () =
   assert_conv "magflux w->mw" 1.0 Weber Milliweber convert_magnetic_flux 1000.0;
   assert_conv "magflux kw->w" 1.0 Kiloweber Weber convert_magnetic_flux 1000.0;
   assert_conv "magflux mx->w" 100000000.0 Maxwell Weber convert_magnetic_flux 1.0;
+  assert_conv "radioactivity ci->bq" 1.0 Curie Becquerel convert_radioactivity 37000000000.0;
+  assert_conv "radioactivity bq->ci" 37000000000.0 Becquerel Curie convert_radioactivity 1.0;
+  assert_conv "radioactivity dpm->bq" 60.0 DisintegrationsPerMinute Becquerel convert_radioactivity 1.0;
+  assert_conv "radioactivity rd->bq" 1.0 Rutherford Becquerel convert_radioactivity 1000000.0;
+  assert_conv "radioactivity pci->bq" 1.0 Picocurie Becquerel convert_radioactivity 0.037;
 
   roundtrip "length" convert_length [Meter; Kilometer; Foot; Mile; Yard; NauticalMile; Inch; Millimeter; Centimeter; Decimeter; Micrometer; Nanometer] 42.0;
   roundtrip "temperature" convert_temp [Celsius; Fahrenheit; Kelvin; Rankine] 42.0;
@@ -134,5 +139,6 @@ let () =
   roundtrip "charge" convert_charge [Coulomb; Millicoulomb; Microcoulomb; Nanocoulomb; Picocoulomb; Kilocoulomb; Megacoulomb; Gigacoulomb; AmpereHour; MilliampereHour] 42.0;
   roundtrip "conductance" convert_conductance [Siemens; Millisiemens; Microsiemens; Nanosiemens; Kilosiemens; Megasiemens; Gigasiemens; Mho] 42.0;
   roundtrip "magnetic flux" convert_magnetic_flux [Weber; Milliweber; Microweber; Nanoweber; Kiloweber; Megaweber; Gigaweber; Maxwell] 42.0;
+  roundtrip "radioactivity" convert_radioactivity [Becquerel; Millibecquerel; Kilobecquerel; Megabecquerel; Gigabecquerel; Terabecquerel; Curie; Kilocurie; Megacurie; Gigacurie; Millicurie; Microcurie; Nanocurie; Picocurie; Rutherford; DisintegrationsPerMinute] 42.0;
 
   print_endline "All conversion tests passed."

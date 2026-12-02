@@ -302,6 +302,17 @@ let run_test_magnetic_flux () =
   let v4 = 1.0 in
   print_conv v4 Maxwell Weber (convert_magnetic_flux v4 Maxwell Weber) magnetic_flux_unit_to_string
 
+let run_test_radioactivity () =
+  Printf.printf "\n--- Radioactivity Conversions ---\n";
+  let v = 1.0 in
+  print_conv v Curie Becquerel (convert_radioactivity v Curie Becquerel) radioactivity_unit_to_string;
+  let v2 = 1.0 in
+  print_conv v2 Rutherford Becquerel (convert_radioactivity v2 Rutherford Becquerel) radioactivity_unit_to_string;
+  let v3 = 60.0 in
+  print_conv v3 DisintegrationsPerMinute Becquerel (convert_radioactivity v3 DisintegrationsPerMinute Becquerel) radioactivity_unit_to_string;
+  let v4 = 1.0 in
+  print_conv v4 Picocurie Becquerel (convert_radioactivity v4 Picocurie Becquerel) radioactivity_unit_to_string
+
 let () = 
   run_test_length ();
   run_test_temp ();
@@ -336,4 +347,5 @@ let () =
   run_test_inductance ();
   run_test_charge ();
   run_test_conductance ();
-  run_test_magnetic_flux ()
+  run_test_magnetic_flux ();
+  run_test_radioactivity ()
