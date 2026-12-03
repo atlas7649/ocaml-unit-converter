@@ -864,3 +864,60 @@ let to_webers = function
 
 let convert_magnetic_flux value from_unit to_unit =
   convert_linear value from_unit to_unit to_webers to_webers
+
+type radioactivity_unit =
+  | Becquerel
+  | Millibecquerel
+  | Kilobecquerel
+  | Megabecquerel
+  | Gigabecquerel
+  | Terabecquerel
+  | Curie
+  | Kilocurie
+  | Megacurie
+  | Gigacurie
+  | Millicurie
+  | Microcurie
+  | Nanocurie
+  | Picocurie
+  | Rutherford
+  | DisintegrationsPerMinute
+
+let radioactivity_unit_to_string = function
+  | Becquerel -> "becquerels"
+  | Millibecquerel -> "millibecquerels"
+  | Kilobecquerel -> "kilobecquerels"
+  | Megabecquerel -> "megabecquerels"
+  | Gigabecquerel -> "gigabecquerels"
+  | Terabecquerel -> "terabecquerels"
+  | Curie -> "curies"
+  | Kilocurie -> "kilocuries"
+  | Megacurie -> "megacuries"
+  | Gigacurie -> "gigacuries"
+  | Millicurie -> "millicuries"
+  | Microcurie -> "microcuries"
+  | Nanocurie -> "nanocuries"
+  | Picocurie -> "picocuries"
+  | Rutherford -> "rutherfords"
+  | DisintegrationsPerMinute -> "disintegrations per minute"
+
+let to_becquerels = function
+  | Becquerel -> 1.0
+  | Millibecquerel -> 0.001
+  | Kilobecquerel -> 1000.0
+  | Megabecquerel -> 1000000.0
+  | Gigabecquerel -> 1000000000.0
+  | Terabecquerel -> 1000000000000.0
+  | Curie -> 37000000000.0
+  | Kilocurie -> 37000000000000.0
+  | Megacurie -> 37000000000000000.0
+  | Gigacurie -> 37000000000000000000.0
+  | Millicurie -> 37000000.0
+  | Microcurie -> 37000.0
+  | Nanocurie -> 37.0
+  | Picocurie -> 0.037
+  | Rutherford -> 1000000.0
+  | DisintegrationsPerMinute -> 1.0 /. 60.0
+
+let convert_radioactivity value from_unit to_unit =
+  convert_linear value from_unit to_unit to_becquerels to_becquerels
