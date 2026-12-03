@@ -104,6 +104,9 @@ let () =
   assert_conv "radioactivity dpm->bq" 60.0 DisintegrationsPerMinute Becquerel convert_radioactivity 1.0;
   assert_conv "radioactivity rd->bq" 1.0 Rutherford Becquerel convert_radioactivity 1000000.0;
   assert_conv "radioactivity pci->bq" 1.0 Picocurie Becquerel convert_radioactivity 0.037;
+  assert_conv "luminance stilb->cdpm2" 1.0 Stilb CandelaPerSquareMeter convert_luminance 10000.0;
+  assert_conv "luminance fl->cdpm2" 1.0 FootLambert CandelaPerSquareMeter convert_luminance 3.42625909963256;
+  assert_conv "luminance nit->cdpm2" 1.0 Nit CandelaPerSquareMeter convert_luminance 1.0;
 
   roundtrip "length" convert_length [Meter; Kilometer; Foot; Mile; Yard; NauticalMile; Inch; Millimeter; Centimeter; Decimeter; Micrometer; Nanometer] 42.0;
   roundtrip "temperature" convert_temp [Celsius; Fahrenheit; Kelvin; Rankine] 42.0;
@@ -140,5 +143,6 @@ let () =
   roundtrip "conductance" convert_conductance [Siemens; Millisiemens; Microsiemens; Nanosiemens; Kilosiemens; Megasiemens; Gigasiemens; Mho] 42.0;
   roundtrip "magnetic flux" convert_magnetic_flux [Weber; Milliweber; Microweber; Nanoweber; Kiloweber; Megaweber; Gigaweber; Maxwell] 42.0;
   roundtrip "radioactivity" convert_radioactivity [Becquerel; Millibecquerel; Kilobecquerel; Megabecquerel; Gigabecquerel; Terabecquerel; Curie; Kilocurie; Megacurie; Gigacurie; Millicurie; Microcurie; Nanocurie; Picocurie; Rutherford; DisintegrationsPerMinute] 42.0;
+  roundtrip "luminance" convert_luminance [CandelaPerSquareMeter; Nit; Stilb; Lambert; FootLambert; Apostilb] 42.0;
 
   print_endline "All conversion tests passed."

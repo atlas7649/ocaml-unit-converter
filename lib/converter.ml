@@ -921,3 +921,30 @@ let to_becquerels = function
 
 let convert_radioactivity value from_unit to_unit =
   convert_linear value from_unit to_unit to_becquerels to_becquerels
+
+type luminance_unit =
+  | CandelaPerSquareMeter
+  | Nit
+  | Stilb
+  | Lambert
+  | FootLambert
+  | Apostilb
+
+let luminance_unit_to_string = function
+  | CandelaPerSquareMeter -> "candelas per square meter"
+  | Nit -> "nits"
+  | Stilb -> "stilbs"
+  | Lambert -> "lamberts"
+  | FootLambert -> "foot-lamberts"
+  | Apostilb -> "apostilbs"
+
+let to_candelas_per_square_meter = function
+  | CandelaPerSquareMeter -> 1.0
+  | Nit -> 1.0
+  | Stilb -> 10000.0
+  | Lambert -> 10000.0 /. 3.141592653589793
+  | FootLambert -> 3.42625909963256
+  | Apostilb -> 1.0 /. 3.141592653589793
+
+let convert_luminance value from_unit to_unit =
+  convert_linear value from_unit to_unit to_candelas_per_square_meter to_candelas_per_square_meter

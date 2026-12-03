@@ -313,6 +313,17 @@ let run_test_radioactivity () =
   let v4 = 1.0 in
   print_conv v4 Picocurie Becquerel (convert_radioactivity v4 Picocurie Becquerel) radioactivity_unit_to_string
 
+let run_test_luminance () =
+  Printf.printf "\n--- Luminance Conversions ---\n";
+  let v = 1.0 in
+  print_conv v CandelaPerSquareMeter FootLambert (convert_luminance v CandelaPerSquareMeter FootLambert) luminance_unit_to_string;
+  let v2 = 1.0 in
+  print_conv v2 Stilb CandelaPerSquareMeter (convert_luminance v2 Stilb CandelaPerSquareMeter) luminance_unit_to_string;
+  let v3 = 1.0 in
+  print_conv v3 Lambert CandelaPerSquareMeter (convert_luminance v3 Lambert CandelaPerSquareMeter) luminance_unit_to_string;
+  let v4 = 1.0 in
+  print_conv v4 Apostilb CandelaPerSquareMeter (convert_luminance v4 Apostilb CandelaPerSquareMeter) luminance_unit_to_string
+
 let () = 
   run_test_length ();
   run_test_temp ();
@@ -348,4 +359,5 @@ let () =
   run_test_charge ();
   run_test_conductance ();
   run_test_magnetic_flux ();
-  run_test_radioactivity ()
+  run_test_radioactivity ();
+  run_test_luminance ()

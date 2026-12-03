@@ -38,6 +38,7 @@ A small, type-safe library for converting between different physical units.
 - Conductance conversion (Siemens, Millisiemens, Microsiemens, Nanosiemens, Kilosiemens, Megasiemens, Gigasiemens, Mhos)
 - Magnetic flux conversion (Webers, Milliwebers, Microwebers, Nanowebers, Kilowebers, Megawebers, Gigawebers, Maxwells)
 - Radioactivity conversion (Becquerels, Millibecquerels, Kilobecquerels, Megabecquerels, Gigabecquerels, Terabecquerels, Curies, Kilocuries, Megacuries, Gigacuries, Millicuries, Microcuries, Nanocuries, Picocuries, Rutherfords, Disintegrations per minute)
+- Luminance conversion (Candelas per square meter, Nits, Stilbs, Lamberts, Foot-lamberts, Apostilbs)
 
 ## Setup
 
