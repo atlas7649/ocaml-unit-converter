@@ -107,6 +107,9 @@ let () =
   assert_conv "luminance stilb->cdpm2" 1.0 Stilb CandelaPerSquareMeter convert_luminance 10000.0;
   assert_conv "luminance fl->cdpm2" 1.0 FootLambert CandelaPerSquareMeter convert_luminance 3.42625909963256;
   assert_conv "luminance nit->cdpm2" 1.0 Nit CandelaPerSquareMeter convert_luminance 1.0;
+  assert_conv "mfs oe->ampm" 1.0 Oersted AmperePerMeter convert_magnetic_field_strength (1000.0 /. (4.0 *. 3.141592653589793));
+  assert_conv "mfs ampm->oe" 1000.0 AmperePerMeter Oersted convert_magnetic_field_strength (4.0 *. 3.141592653589793);
+  assert_conv "mfs kampm->oe" 1.0 KiloamperePerMeter Oersted convert_magnetic_field_strength (4.0 *. 3.141592653589793);
 
   roundtrip "length" convert_length [Meter; Kilometer; Foot; Mile; Yard; NauticalMile; Inch; Millimeter; Centimeter; Decimeter; Micrometer; Nanometer] 42.0;
   roundtrip "temperature" convert_temp [Celsius; Fahrenheit; Kelvin; Rankine] 42.0;
@@ -144,5 +147,6 @@ let () =
   roundtrip "magnetic flux" convert_magnetic_flux [Weber; Milliweber; Microweber; Nanoweber; Kiloweber; Megaweber; Gigaweber; Maxwell] 42.0;
   roundtrip "radioactivity" convert_radioactivity [Becquerel; Millibecquerel; Kilobecquerel; Megabecquerel; Gigabecquerel; Terabecquerel; Curie; Kilocurie; Megacurie; Gigacurie; Millicurie; Microcurie; Nanocurie; Picocurie; Rutherford; DisintegrationsPerMinute] 42.0;
   roundtrip "luminance" convert_luminance [CandelaPerSquareMeter; Nit; Stilb; Lambert; FootLambert; Apostilb] 42.0;
+  roundtrip "magnetic field strength" convert_magnetic_field_strength [AmperePerMeter; MilliamperePerMeter; MicroamperePerMeter; KiloamperePerMeter; MegaamperePerMeter; Oersted; Millioersted; Kiloersted] 42.0;
 
   print_endline "All conversion tests passed."

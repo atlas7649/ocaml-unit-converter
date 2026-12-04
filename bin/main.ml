@@ -324,6 +324,15 @@ let run_test_luminance () =
   let v4 = 1.0 in
   print_conv v4 Apostilb CandelaPerSquareMeter (convert_luminance v4 Apostilb CandelaPerSquareMeter) luminance_unit_to_string
 
+let run_test_magnetic_field_strength () =
+  Printf.printf "\n--- Magnetic Field Strength Conversions ---\n";
+  let v = 1.0 in
+  print_conv v Oersted AmperePerMeter (convert_magnetic_field_strength v Oersted AmperePerMeter) magnetic_field_strength_unit_to_string;
+  let v2 = 1000.0 in
+  print_conv v2 AmperePerMeter Oersted (convert_magnetic_field_strength v2 AmperePerMeter Oersted) magnetic_field_strength_unit_to_string;
+  let v3 = 1.0 in
+  print_conv v3 KiloamperePerMeter Oersted (convert_magnetic_field_strength v3 KiloamperePerMeter Oersted) magnetic_field_strength_unit_to_string
+
 let () = 
   run_test_length ();
   run_test_temp ();
@@ -360,4 +369,5 @@ let () =
   run_test_conductance ();
   run_test_magnetic_flux ();
   run_test_radioactivity ();
-  run_test_luminance ()
+  run_test_luminance ();
+  run_test_magnetic_field_strength ()

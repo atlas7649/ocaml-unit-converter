@@ -948,3 +948,36 @@ let to_candelas_per_square_meter = function
 
 let convert_luminance value from_unit to_unit =
   convert_linear value from_unit to_unit to_candelas_per_square_meter to_candelas_per_square_meter
+
+type magnetic_field_strength_unit =
+  | AmperePerMeter
+  | MilliamperePerMeter
+  | MicroamperePerMeter
+  | KiloamperePerMeter
+  | MegaamperePerMeter
+  | Oersted
+  | Millioersted
+  | Kiloersted
+
+let magnetic_field_strength_unit_to_string = function
+  | AmperePerMeter -> "A/m"
+  | MilliamperePerMeter -> "mA/m"
+  | MicroamperePerMeter -> "uA/m"
+  | KiloamperePerMeter -> "kA/m"
+  | MegaamperePerMeter -> "MA/m"
+  | Oersted -> "Oe"
+  | Millioersted -> "mOe"
+  | Kiloersted -> "kOe"
+
+let to_amperes_per_meter = function
+  | AmperePerMeter -> 1.0
+  | MilliamperePerMeter -> 0.001
+  | MicroamperePerMeter -> 1e-6
+  | KiloamperePerMeter -> 1000.0
+  | MegaamperePerMeter -> 1000000.0
+  | Oersted -> 1000.0 /. (4.0 *. 3.141592653589793)
+  | Millioersted -> 1.0 /. (4.0 *. 3.141592653589793)
+  | Kiloersted -> 1000000.0 /. (4.0 *. 3.141592653589793)
+
+let convert_magnetic_field_strength value from_unit to_unit =
+  convert_linear value from_unit to_unit to_amperes_per_meter to_amperes_per_meter
