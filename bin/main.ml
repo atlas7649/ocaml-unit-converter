@@ -333,6 +333,27 @@ let run_test_magnetic_field_strength () =
   let v3 = 1.0 in
   print_conv v3 KiloamperePerMeter Oersted (convert_magnetic_field_strength v3 KiloamperePerMeter Oersted) magnetic_field_strength_unit_to_string
 
+let run_test_radiation_exposure () =
+  Printf.printf "\n--- Radiation Exposure Conversions ---\n";
+  let v = 1.0 in
+  print_conv v Roentgen CoulombPerKilogram (convert_radiation_exposure v Roentgen CoulombPerKilogram) radiation_exposure_unit_to_string;
+  let v2 = 1.0 in
+  print_conv v2 CoulombPerKilogram Milliroentgen (convert_radiation_exposure v2 CoulombPerKilogram Milliroentgen) radiation_exposure_unit_to_string
+
+let run_test_absorbed_dose () =
+  Printf.printf "\n--- Absorbed Dose Conversions ---\n";
+  let v = 1.0 in
+  print_conv v Gray Rad (convert_absorbed_dose v Gray Rad) absorbed_dose_unit_to_string;
+  let v2 = 1.0 in
+  print_conv v2 Rad Gray (convert_absorbed_dose v2 Rad Gray) absorbed_dose_unit_to_string
+
+let run_test_equivalent_dose () =
+  Printf.printf "\n--- Equivalent Dose Conversions ---\n";
+  let v = 1.0 in
+  print_conv v Sievert Rem (convert_equivalent_dose v Sievert Rem) equivalent_dose_unit_to_string;
+  let v2 = 1.0 in
+  print_conv v2 Rem Sievert (convert_equivalent_dose v2 Rem Sievert) equivalent_dose_unit_to_string
+
 let () = 
   run_test_length ();
   run_test_temp ();
@@ -370,4 +391,7 @@ let () =
   run_test_magnetic_flux ();
   run_test_radioactivity ();
   run_test_luminance ();
-  run_test_magnetic_field_strength ()
+  run_test_magnetic_field_strength ();
+  run_test_radiation_exposure ();
+  run_test_absorbed_dose ();
+  run_test_equivalent_dose ()

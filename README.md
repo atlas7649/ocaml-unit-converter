@@ -40,6 +40,9 @@ A small, type-safe library for converting between different physical units.
 - Radioactivity conversion (Becquerels, Millibecquerels, Kilobecquerels, Megabecquerels, Gigabecquerels, Terabecquerels, Curies, Kilocuries, Megacuries, Gigacuries, Millicuries, Microcuries, Nanocuries, Picocuries, Rutherfords, Disintegrations per minute)
 - Luminance conversion (Candelas per square meter, Nits, Stilbs, Lamberts, Foot-lamberts, Apostilbs)
 - Magnetic field strength conversion (Amperes/meter, Oersteds)
+- Radiation exposure conversion (Coulombs/kilogram, Roentgens)
+- Absorbed dose conversion (Grays, Rads)
+- Equivalent dose conversion (Sieverts, Rems)
 
 ## Setup
 

@@ -981,3 +981,87 @@ let to_amperes_per_meter = function
 
 let convert_magnetic_field_strength value from_unit to_unit =
   convert_linear value from_unit to_unit to_amperes_per_meter to_amperes_per_meter
+
+type radiation_exposure_unit =
+  | CoulombPerKilogram
+  | MilliCoulombPerKilogram
+  | MicroCoulombPerKilogram
+  | Roentgen
+  | Milliroentgen
+  | Microroentgen
+  | Kiloroentgen
+
+let radiation_exposure_unit_to_string = function
+  | CoulombPerKilogram -> "coulombs per kilogram"
+  | MilliCoulombPerKilogram -> "millicoulombs per kilogram"
+  | MicroCoulombPerKilogram -> "microcoulombs per kilogram"
+  | Roentgen -> "roentgens"
+  | Milliroentgen -> "milliroentgens"
+  | Microroentgen -> "microroentgens"
+  | Kiloroentgen -> "kiloroentgens"
+
+let to_coulombs_per_kilogram = function
+  | CoulombPerKilogram -> 1.0
+  | MilliCoulombPerKilogram -> 0.001
+  | MicroCoulombPerKilogram -> 1e-6
+  | Roentgen -> 2.58e-4
+  | Milliroentgen -> 2.58e-7
+  | Microroentgen -> 2.58e-10
+  | Kiloroentgen -> 0.258
+
+let convert_radiation_exposure value from_unit to_unit =
+  convert_linear value from_unit to_unit to_coulombs_per_kilogram to_coulombs_per_kilogram
+
+type absorbed_dose_unit =
+  | Gray
+  | Milligray
+  | Microgray
+  | Kilogray
+  | Rad
+  | Millirad
+
+let absorbed_dose_unit_to_string = function
+  | Gray -> "grays"
+  | Milligray -> "milligrays"
+  | Microgray -> "micrograys"
+  | Kilogray -> "kilograys"
+  | Rad -> "rads"
+  | Millirad -> "millirads"
+
+let to_grays = function
+  | Gray -> 1.0
+  | Milligray -> 0.001
+  | Microgray -> 1e-6
+  | Kilogray -> 1000.0
+  | Rad -> 0.01
+  | Millirad -> 1e-5
+
+let convert_absorbed_dose value from_unit to_unit =
+  convert_linear value from_unit to_unit to_grays to_grays
+
+type equivalent_dose_unit =
+  | Sievert
+  | Millisievert
+  | Microsievert
+  | Kilosievert
+  | Rem
+  | Millirem
+
+let equivalent_dose_unit_to_string = function
+  | Sievert -> "sieverts"
+  | Millisievert -> "millisieverts"
+  | Microsievert -> "microsieverts"
+  | Kilosievert -> "kilosieverts"
+  | Rem -> "rems"
+  | Millirem -> "millirems"
+
+let to_sieverts = function
+  | Sievert -> 1.0
+  | Millisievert -> 0.001
+  | Microsievert -> 1e-6
+  | Kilosievert -> 1000.0
+  | Rem -> 0.01
+  | Millirem -> 1e-5
+
+let convert_equivalent_dose value from_unit to_unit =
+  convert_linear value from_unit to_unit to_sieverts to_sieverts

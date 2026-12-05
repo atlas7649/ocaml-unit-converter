@@ -110,6 +110,13 @@ let () =
   assert_conv "mfs oe->ampm" 1.0 Oersted AmperePerMeter convert_magnetic_field_strength (1000.0 /. (4.0 *. 3.141592653589793));
   assert_conv "mfs ampm->oe" 1000.0 AmperePerMeter Oersted convert_magnetic_field_strength (4.0 *. 3.141592653589793);
   assert_conv "mfs kampm->oe" 1.0 KiloamperePerMeter Oersted convert_magnetic_field_strength (4.0 *. 3.141592653589793);
+  assert_conv "exposure r->ckg" 1.0 Roentgen CoulombPerKilogram convert_radiation_exposure 2.58e-4;
+  assert_conv "exposure ckg->mr" 1.0 CoulombPerKilogram Milliroentgen convert_radiation_exposure (1.0 /. 2.58e-7);
+  assert_conv "exposure mr->r" 1000.0 Milliroentgen Roentgen convert_radiation_exposure 1.0;
+  assert_conv "absorbed gy->rad" 1.0 Gray Rad convert_absorbed_dose 100.0;
+  assert_conv "absorbed rad->gy" 100.0 Rad Gray convert_absorbed_dose 1.0;
+  assert_conv "equivalent sv->rem" 1.0 Sievert Rem convert_equivalent_dose 100.0;
+  assert_conv "equivalent rem->sv" 100.0 Rem Sievert convert_equivalent_dose 1.0;
 
   roundtrip "length" convert_length [Meter; Kilometer; Foot; Mile; Yard; NauticalMile; Inch; Millimeter; Centimeter; Decimeter; Micrometer; Nanometer] 42.0;
   roundtrip "temperature" convert_temp [Celsius; Fahrenheit; Kelvin; Rankine] 42.0;
@@ -148,5 +155,8 @@ let () =
   roundtrip "radioactivity" convert_radioactivity [Becquerel; Millibecquerel; Kilobecquerel; Megabecquerel; Gigabecquerel; Terabecquerel; Curie; Kilocurie; Megacurie; Gigacurie; Millicurie; Microcurie; Nanocurie; Picocurie; Rutherford; DisintegrationsPerMinute] 42.0;
   roundtrip "luminance" convert_luminance [CandelaPerSquareMeter; Nit; Stilb; Lambert; FootLambert; Apostilb] 42.0;
   roundtrip "magnetic field strength" convert_magnetic_field_strength [AmperePerMeter; MilliamperePerMeter; MicroamperePerMeter; KiloamperePerMeter; MegaamperePerMeter; Oersted; Millioersted; Kiloersted] 42.0;
+  roundtrip "radiation exposure" convert_radiation_exposure [CoulombPerKilogram; MilliCoulombPerKilogram; MicroCoulombPerKilogram; Roentgen; Milliroentgen; Microroentgen; Kiloroentgen] 42.0;
+  roundtrip "absorbed dose" convert_absorbed_dose [Gray; Milligray; Microgray; Kilogray; Rad; Millirad] 42.0;
+  roundtrip "equivalent dose" convert_equivalent_dose [Sievert; Millisievert; Microsievert; Kilosievert; Rem; Millirem] 42.0;
 
   print_endline "All conversion tests passed."
