@@ -180,6 +180,149 @@ type density_unit =
   | PoundPerCubicFoot
   | PoundPerUSGallon
 
+type voltage_unit =
+  | Volt
+  | Millivolt
+  | Microvolt
+  | Nanovolt
+  | Kilovolt
+  | Megavolt
+  | Gigavolt
+
+type current_unit =
+  | Ampere
+  | Milliampere
+  | Microampere
+  | Nanoampere
+  | Kiloampere
+  | Megaampere
+  | Gigaampere
+
+type capacitance_unit =
+  | Farad
+  | Millifarad
+  | Microfarad
+  | Nanofarad
+  | Picofarad
+  | Kilofarad
+  | Megafarad
+
+type inductance_unit =
+  | Henry
+  | Millihenry
+  | Microhenry
+  | Nanohenry
+  | Picohenry
+  | Kilohenry
+  | Megahenry
+  | Gigahenry
+
+type charge_unit =
+  | Coulomb
+  | Millicoulomb
+  | Microcoulomb
+  | Nanocoulomb
+  | Picocoulomb
+  | Kilocoulomb
+  | Megacoulomb
+  | Gigacoulomb
+  | AmpereHour
+  | MilliampereHour
+
+type conductance_unit =
+  | Siemens
+  | Millisiemens
+  | Microsiemens
+  | Nanosiemens
+  | Kilosiemens
+  | Megasiemens
+  | Gigasiemens
+  | Mho
+
+type magnetic_flux_unit =
+  | Weber
+  | Milliweber
+  | Microweber
+  | Nanoweber
+  | Kiloweber
+  | Megaweber
+  | Gigaweber
+  | Maxwell
+
+type radioactivity_unit =
+  | Becquerel
+  | Millibecquerel
+  | Kilobecquerel
+  | Megabecquerel
+  | Gigabecquerel
+  | Terabecquerel
+  | Curie
+  | Kilocurie
+  | Megacurie
+  | Gigacurie
+  | Millicurie
+  | Microcurie
+  | Nanocurie
+  | Picocurie
+  | Rutherford
+  | DisintegrationsPerMinute
+
+type luminance_unit =
+  | CandelaPerSquareMeter
+  | Nit
+  | Stilb
+  | Lambert
+  | FootLambert
+  | Apostilb
+
+type magnetic_field_strength_unit =
+  | AmperePerMeter
+  | MilliamperePerMeter
+  | MicroamperePerMeter
+  | KiloamperePerMeter
+  | MegaamperePerMeter
+  | Oersted
+  | Millioersted
+  | Kiloersted
+
+type radiation_exposure_unit =
+  | CoulombPerKilogram
+  | MilliCoulombPerKilogram
+  | MicroCoulombPerKilogram
+  | Roentgen
+  | Milliroentgen
+  | Microroentgen
+  | Kiloroentgen
+
+type absorbed_dose_unit =
+  | Gray
+  | Milligray
+  | Microgray
+  | Kilogray
+  | Rad
+  | Millirad
+
+type equivalent_dose_unit =
+  | Sievert
+  | Millisievert
+  | Microsievert
+  | Kilosievert
+  | Rem
+  | Millirem
+
+type flow_rate_unit =
+  | CubicMetersPerSecond
+  | CubicMetersPerMinute
+  | CubicMetersPerHour
+  | LitersPerSecond
+  | LitersPerMinute
+  | LitersPerHour
+  | MillilitersPerSecond
+  | CubicFeetPerSecond
+  | CubicFeetPerMinute
+  | GallonsPerSecondUS
+  | GallonsPerMinuteUS
+
 let length_unit_to_string = function
   | Meter -> "meters"
   | Kilometer -> "kilometers"
@@ -361,6 +504,149 @@ let density_unit_to_string = function
   | GramPerCubicCentimeter -> "g/cm³"
   | PoundPerCubicFoot -> "lb/ft³"
   | PoundPerUSGallon -> "lb/gal"
+
+let voltage_unit_to_string = function
+  | Volt -> "volts"
+  | Millivolt -> "millivolts"
+  | Microvolt -> "microvolts"
+  | Nanovolt -> "nanovolts"
+  | Kilovolt -> "kilovolts"
+  | Megavolt -> "megavolts"
+  | Gigavolt -> "gigavolts"
+
+let current_unit_to_string = function
+  | Ampere -> "amperes"
+  | Milliampere -> "milliamperes"
+  | Microampere -> "microamperes"
+  | Nanoampere -> "nanoamperes"
+  | Kiloampere -> "kiloamperes"
+  | Megaampere -> "megaamperes"
+  | Gigaampere -> "gigaamperes"
+
+let capacitance_unit_to_string = function
+  | Farad -> "farads"
+  | Millifarad -> "millifarads"
+  | Microfarad -> "microfarads"
+  | Nanofarad -> "nanofarads"
+  | Picofarad -> "picofarads"
+  | Kilofarad -> "kilofarads"
+  | Megafarad -> "megafarads"
+
+let inductance_unit_to_string = function
+  | Henry -> "henries"
+  | Millihenry -> "millihenries"
+  | Microhenry -> "microhenries"
+  | Nanohenry -> "nanohenries"
+  | Picohenry -> "picohenries"
+  | Kilohenry -> "kilohenries"
+  | Megahenry -> "megahenries"
+  | Gigahenry -> "gigahenries"
+
+let charge_unit_to_string = function
+  | Coulomb -> "coulombs"
+  | Millicoulomb -> "millicoulombs"
+  | Microcoulomb -> "microcoulombs"
+  | Nanocoulomb -> "nanocoulombs"
+  | Picocoulomb -> "picocoulombs"
+  | Kilocoulomb -> "kilocoulombs"
+  | Megacoulomb -> "megacoulombs"
+  | Gigacoulomb -> "gigacoulombs"
+  | AmpereHour -> "ampere-hours"
+  | MilliampereHour -> "milliampere-hours"
+
+let conductance_unit_to_string = function
+  | Siemens -> "siemens"
+  | Millisiemens -> "millisiemens"
+  | Microsiemens -> "microsiemens"
+  | Nanosiemens -> "nanosiemens"
+  | Kilosiemens -> "kilosiemens"
+  | Megasiemens -> "megasiemens"
+  | Gigasiemens -> "gigasiemens"
+  | Mho -> "mhos"
+
+let magnetic_flux_unit_to_string = function
+  | Weber -> "webers"
+  | Milliweber -> "milliwebers"
+  | Microweber -> "microwebers"
+  | Nanoweber -> "nanowebers"
+  | Kiloweber -> "kilowebers"
+  | Megaweber -> "megawebers"
+  | Gigaweber -> "gigawebers"
+  | Maxwell -> "maxwells"
+
+let radioactivity_unit_to_string = function
+  | Becquerel -> "becquerels"
+  | Millibecquerel -> "millibecquerels"
+  | Kilobecquerel -> "kilobecquerels"
+  | Megabecquerel -> "megabecquerels"
+  | Gigabecquerel -> "gigabecquerels"
+  | Terabecquerel -> "terabecquerels"
+  | Curie -> "curies"
+  | Kilocurie -> "kilocuries"
+  | Megacurie -> "megacuries"
+  | Gigacurie -> "gigacuries"
+  | Millicurie -> "millicuries"
+  | Microcurie -> "microcuries"
+  | Nanocurie -> "nanocuries"
+  | Picocurie -> "picocuries"
+  | Rutherford -> "rutherfords"
+  | DisintegrationsPerMinute -> "disintegrations per minute"
+
+let luminance_unit_to_string = function
+  | CandelaPerSquareMeter -> "candelas per square meter"
+  | Nit -> "nits"
+  | Stilb -> "stilbs"
+  | Lambert -> "lamberts"
+  | FootLambert -> "foot-lamberts"
+  | Apostilb -> "apostilbs"
+
+let magnetic_field_strength_unit_to_string = function
+  | AmperePerMeter -> "A/m"
+  | MilliamperePerMeter -> "mA/m"
+  | MicroamperePerMeter -> "uA/m"
+  | KiloamperePerMeter -> "kA/m"
+  | MegaamperePerMeter -> "MA/m"
+  | Oersted -> "Oe"
+  | Millioersted -> "mOe"
+  | Kiloersted -> "kOe"
+
+let radiation_exposure_unit_to_string = function
+  | CoulombPerKilogram -> "coulombs per kilogram"
+  | MilliCoulombPerKilogram -> "millicoulombs per kilogram"
+  | MicroCoulombPerKilogram -> "microcoulombs per kilogram"
+  | Roentgen -> "roentgens"
+  | Milliroentgen -> "milliroentgens"
+  | Microroentgen -> "microroentgens"
+  | Kiloroentgen -> "kiloroentgens"
+
+let absorbed_dose_unit_to_string = function
+  | Gray -> "grays"
+  | Milligray -> "milligrays"
+  | Microgray -> "micrograys"
+  | Kilogray -> "kilograys"
+  | Rad -> "rads"
+  | Millirad -> "millirads"
+
+let equivalent_dose_unit_to_string = function
+  | Sievert -> "sieverts"
+  | Millisievert -> "millisieverts"
+  | Microsievert -> "microsieverts"
+  | Kilosievert -> "kilosieverts"
+  | Rem -> "rems"
+  | Millirem -> "millirems"
+
+let flow_rate_unit_to_string = function
+  | CubicMetersPerSecond -> "cubic meters per second"
+  | CubicMetersPerMinute -> "cubic meters per minute"
+  | CubicMetersPerHour -> "cubic meters per hour"
+  | LitersPerSecond -> "liters per second"
+  | LitersPerMinute -> "liters per minute"
+  | LitersPerHour -> "liters per hour"
+  | MillilitersPerSecond -> "milliliters per second"
+  | CubicFeetPerSecond -> "cubic feet per second"
+  | CubicFeetPerMinute -> "cubic feet per minute"
+  | GallonsPerSecondUS -> "US gallons per second"
+  | GallonsPerMinuteUS -> "US gallons per minute"
 
 (* Generic helper for linear conversions *)
 let convert_linear value from_unit to_unit to_base from_base = 
@@ -637,24 +923,6 @@ let to_kilograms_per_cubic_meter = function
 let convert_density value from_unit to_unit =
   convert_linear value from_unit to_unit to_kilograms_per_cubic_meter to_kilograms_per_cubic_meter
 
-type voltage_unit =
-  | Volt
-  | Millivolt
-  | Microvolt
-  | Nanovolt
-  | Kilovolt
-  | Megavolt
-  | Gigavolt
-
-let voltage_unit_to_string = function
-  | Volt -> "volts"
-  | Millivolt -> "millivolts"
-  | Microvolt -> "microvolts"
-  | Nanovolt -> "nanovolts"
-  | Kilovolt -> "kilovolts"
-  | Megavolt -> "megavolts"
-  | Gigavolt -> "gigavolts"
-
 let to_volts = function
   | Volt -> 1.0
   | Millivolt -> 0.001
@@ -666,24 +934,6 @@ let to_volts = function
 
 let convert_voltage value from_unit to_unit =
   convert_linear value from_unit to_unit to_volts to_volts
-
-type current_unit =
-  | Ampere
-  | Milliampere
-  | Microampere
-  | Nanoampere
-  | Kiloampere
-  | Megaampere
-  | Gigaampere
-
-let current_unit_to_string = function
-  | Ampere -> "amperes"
-  | Milliampere -> "milliamperes"
-  | Microampere -> "microamperes"
-  | Nanoampere -> "nanoamperes"
-  | Kiloampere -> "kiloamperes"
-  | Megaampere -> "megaamperes"
-  | Gigaampere -> "gigaamperes"
 
 let to_amperes = function
   | Ampere -> 1.0
@@ -697,24 +947,6 @@ let to_amperes = function
 let convert_current value from_unit to_unit =
   convert_linear value from_unit to_unit to_amperes to_amperes
 
-type capacitance_unit =
-  | Farad
-  | Millifarad
-  | Microfarad
-  | Nanofarad
-  | Picofarad
-  | Kilofarad
-  | Megafarad
-
-let capacitance_unit_to_string = function
-  | Farad -> "farads"
-  | Millifarad -> "millifarads"
-  | Microfarad -> "microfarads"
-  | Nanofarad -> "nanofarads"
-  | Picofarad -> "picofarads"
-  | Kilofarad -> "kilofarads"
-  | Megafarad -> "megafarads"
-
 let to_farads = function
   | Farad -> 1.0
   | Millifarad -> 0.001
@@ -726,26 +958,6 @@ let to_farads = function
 
 let convert_capacitance value from_unit to_unit =
   convert_linear value from_unit to_unit to_farads to_farads
-
-type inductance_unit =
-  | Henry
-  | Millihenry
-  | Microhenry
-  | Nanohenry
-  | Picohenry
-  | Kilohenry
-  | Megahenry
-  | Gigahenry
-
-let inductance_unit_to_string = function
-  | Henry -> "henries"
-  | Millihenry -> "millihenries"
-  | Microhenry -> "microhenries"
-  | Nanohenry -> "nanohenries"
-  | Picohenry -> "picohenries"
-  | Kilohenry -> "kilohenries"
-  | Megahenry -> "megahenries"
-  | Gigahenry -> "gigahenries"
 
 let to_henries = function
   | Henry -> 1.0
@@ -759,30 +971,6 @@ let to_henries = function
 
 let convert_inductance value from_unit to_unit =
   convert_linear value from_unit to_unit to_henries to_henries
-
-type charge_unit =
-  | Coulomb
-  | Millicoulomb
-  | Microcoulomb
-  | Nanocoulomb
-  | Picocoulomb
-  | Kilocoulomb
-  | Megacoulomb
-  | Gigacoulomb
-  | AmpereHour
-  | MilliampereHour
-
-let charge_unit_to_string = function
-  | Coulomb -> "coulombs"
-  | Millicoulomb -> "millicoulombs"
-  | Microcoulomb -> "microcoulombs"
-  | Nanocoulomb -> "nanocoulombs"
-  | Picocoulomb -> "picocoulombs"
-  | Kilocoulomb -> "kilocoulombs"
-  | Megacoulomb -> "megacoulombs"
-  | Gigacoulomb -> "gigacoulombs"
-  | AmpereHour -> "ampere-hours"
-  | MilliampereHour -> "milliampere-hours"
 
 let to_coulombs = function
   | Coulomb -> 1.0
@@ -799,26 +987,6 @@ let to_coulombs = function
 let convert_charge value from_unit to_unit =
   convert_linear value from_unit to_unit to_coulombs to_coulombs
 
-type conductance_unit =
-  | Siemens
-  | Millisiemens
-  | Microsiemens
-  | Nanosiemens
-  | Kilosiemens
-  | Megasiemens
-  | Gigasiemens
-  | Mho
-
-let conductance_unit_to_string = function
-  | Siemens -> "siemens"
-  | Millisiemens -> "millisiemens"
-  | Microsiemens -> "microsiemens"
-  | Nanosiemens -> "nanosiemens"
-  | Kilosiemens -> "kilosiemens"
-  | Megasiemens -> "megasiemens"
-  | Gigasiemens -> "gigasiemens"
-  | Mho -> "mhos"
-
 let to_siemens = function
   | Siemens -> 1.0
   | Millisiemens -> 0.001
@@ -832,26 +1000,6 @@ let to_siemens = function
 let convert_conductance value from_unit to_unit =
   convert_linear value from_unit to_unit to_siemens to_siemens
 
-type magnetic_flux_unit =
-  | Weber
-  | Milliweber
-  | Microweber
-  | Nanoweber
-  | Kiloweber
-  | Megaweber
-  | Gigaweber
-  | Maxwell
-
-let magnetic_flux_unit_to_string = function
-  | Weber -> "webers"
-  | Milliweber -> "milliwebers"
-  | Microweber -> "microwebers"
-  | Nanoweber -> "nanowebers"
-  | Kiloweber -> "kilowebers"
-  | Megaweber -> "megawebers"
-  | Gigaweber -> "gigawebers"
-  | Maxwell -> "maxwells"
-
 let to_webers = function
   | Weber -> 1.0
   | Milliweber -> 0.001
@@ -864,42 +1012,6 @@ let to_webers = function
 
 let convert_magnetic_flux value from_unit to_unit =
   convert_linear value from_unit to_unit to_webers to_webers
-
-type radioactivity_unit =
-  | Becquerel
-  | Millibecquerel
-  | Kilobecquerel
-  | Megabecquerel
-  | Gigabecquerel
-  | Terabecquerel
-  | Curie
-  | Kilocurie
-  | Megacurie
-  | Gigacurie
-  | Millicurie
-  | Microcurie
-  | Nanocurie
-  | Picocurie
-  | Rutherford
-  | DisintegrationsPerMinute
-
-let radioactivity_unit_to_string = function
-  | Becquerel -> "becquerels"
-  | Millibecquerel -> "millibecquerels"
-  | Kilobecquerel -> "kilobecquerels"
-  | Megabecquerel -> "megabecquerels"
-  | Gigabecquerel -> "gigabecquerels"
-  | Terabecquerel -> "terabecquerels"
-  | Curie -> "curies"
-  | Kilocurie -> "kilocuries"
-  | Megacurie -> "megacuries"
-  | Gigacurie -> "gigacuries"
-  | Millicurie -> "millicuries"
-  | Microcurie -> "microcuries"
-  | Nanocurie -> "nanocuries"
-  | Picocurie -> "picocuries"
-  | Rutherford -> "rutherfords"
-  | DisintegrationsPerMinute -> "disintegrations per minute"
 
 let to_becquerels = function
   | Becquerel -> 1.0
@@ -922,22 +1034,6 @@ let to_becquerels = function
 let convert_radioactivity value from_unit to_unit =
   convert_linear value from_unit to_unit to_becquerels to_becquerels
 
-type luminance_unit =
-  | CandelaPerSquareMeter
-  | Nit
-  | Stilb
-  | Lambert
-  | FootLambert
-  | Apostilb
-
-let luminance_unit_to_string = function
-  | CandelaPerSquareMeter -> "candelas per square meter"
-  | Nit -> "nits"
-  | Stilb -> "stilbs"
-  | Lambert -> "lamberts"
-  | FootLambert -> "foot-lamberts"
-  | Apostilb -> "apostilbs"
-
 let to_candelas_per_square_meter = function
   | CandelaPerSquareMeter -> 1.0
   | Nit -> 1.0
@@ -948,26 +1044,6 @@ let to_candelas_per_square_meter = function
 
 let convert_luminance value from_unit to_unit =
   convert_linear value from_unit to_unit to_candelas_per_square_meter to_candelas_per_square_meter
-
-type magnetic_field_strength_unit =
-  | AmperePerMeter
-  | MilliamperePerMeter
-  | MicroamperePerMeter
-  | KiloamperePerMeter
-  | MegaamperePerMeter
-  | Oersted
-  | Millioersted
-  | Kiloersted
-
-let magnetic_field_strength_unit_to_string = function
-  | AmperePerMeter -> "A/m"
-  | MilliamperePerMeter -> "mA/m"
-  | MicroamperePerMeter -> "uA/m"
-  | KiloamperePerMeter -> "kA/m"
-  | MegaamperePerMeter -> "MA/m"
-  | Oersted -> "Oe"
-  | Millioersted -> "mOe"
-  | Kiloersted -> "kOe"
 
 let to_amperes_per_meter = function
   | AmperePerMeter -> 1.0
@@ -982,24 +1058,6 @@ let to_amperes_per_meter = function
 let convert_magnetic_field_strength value from_unit to_unit =
   convert_linear value from_unit to_unit to_amperes_per_meter to_amperes_per_meter
 
-type radiation_exposure_unit =
-  | CoulombPerKilogram
-  | MilliCoulombPerKilogram
-  | MicroCoulombPerKilogram
-  | Roentgen
-  | Milliroentgen
-  | Microroentgen
-  | Kiloroentgen
-
-let radiation_exposure_unit_to_string = function
-  | CoulombPerKilogram -> "coulombs per kilogram"
-  | MilliCoulombPerKilogram -> "millicoulombs per kilogram"
-  | MicroCoulombPerKilogram -> "microcoulombs per kilogram"
-  | Roentgen -> "roentgens"
-  | Milliroentgen -> "milliroentgens"
-  | Microroentgen -> "microroentgens"
-  | Kiloroentgen -> "kiloroentgens"
-
 let to_coulombs_per_kilogram = function
   | CoulombPerKilogram -> 1.0
   | MilliCoulombPerKilogram -> 0.001
@@ -1012,22 +1070,6 @@ let to_coulombs_per_kilogram = function
 let convert_radiation_exposure value from_unit to_unit =
   convert_linear value from_unit to_unit to_coulombs_per_kilogram to_coulombs_per_kilogram
 
-type absorbed_dose_unit =
-  | Gray
-  | Milligray
-  | Microgray
-  | Kilogray
-  | Rad
-  | Millirad
-
-let absorbed_dose_unit_to_string = function
-  | Gray -> "grays"
-  | Milligray -> "milligrays"
-  | Microgray -> "micrograys"
-  | Kilogray -> "kilograys"
-  | Rad -> "rads"
-  | Millirad -> "millirads"
-
 let to_grays = function
   | Gray -> 1.0
   | Milligray -> 0.001
@@ -1039,22 +1081,6 @@ let to_grays = function
 let convert_absorbed_dose value from_unit to_unit =
   convert_linear value from_unit to_unit to_grays to_grays
 
-type equivalent_dose_unit =
-  | Sievert
-  | Millisievert
-  | Microsievert
-  | Kilosievert
-  | Rem
-  | Millirem
-
-let equivalent_dose_unit_to_string = function
-  | Sievert -> "sieverts"
-  | Millisievert -> "millisieverts"
-  | Microsievert -> "microsieverts"
-  | Kilosievert -> "kilosieverts"
-  | Rem -> "rems"
-  | Millirem -> "millirems"
-
 let to_sieverts = function
   | Sievert -> 1.0
   | Millisievert -> 0.001
@@ -1065,3 +1091,19 @@ let to_sieverts = function
 
 let convert_equivalent_dose value from_unit to_unit =
   convert_linear value from_unit to_unit to_sieverts to_sieverts
+
+let to_cubic_meters_per_second = function
+  | CubicMetersPerSecond -> 1.0
+  | CubicMetersPerMinute -> 1.0 /. 60.0
+  | CubicMetersPerHour -> 1.0 /. 3600.0
+  | LitersPerSecond -> 0.001
+  | LitersPerMinute -> 0.001 /. 60.0
+  | LitersPerHour -> 0.001 /. 3600.0
+  | MillilitersPerSecond -> 1e-6
+  | CubicFeetPerSecond -> 0.028316846592
+  | CubicFeetPerMinute -> 0.028316846592 /. 60.0
+  | GallonsPerSecondUS -> 0.003785411784
+  | GallonsPerMinuteUS -> 0.003785411784 /. 60.0
+
+let convert_flow_rate value from_unit to_unit =
+  convert_linear value from_unit to_unit to_cubic_meters_per_second to_cubic_meters_per_second

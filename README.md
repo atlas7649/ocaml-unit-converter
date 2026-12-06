@@ -43,6 +43,7 @@ A small, type-safe library for converting between different physical units.
 - Radiation exposure conversion (Coulombs/kilogram, Roentgens)
 - Absorbed dose conversion (Grays, Rads)
 - Equivalent dose conversion (Sieverts, Rems)
+- Flow rate conversion (Cubic meters/second, Liters/minute, US gallons/minute, and more)
 
 ## Setup
 
