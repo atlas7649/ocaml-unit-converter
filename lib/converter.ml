@@ -323,6 +323,14 @@ type flow_rate_unit =
   | GallonsPerSecondUS
   | GallonsPerMinuteUS
 
+type kinematic_viscosity_unit =
+  | SquareMetersPerSecond
+  | SquareCentimetersPerSecond
+  | SquareMillimetersPerSecond
+  | SquareFeetPerSecond
+  | Stokes
+  | Centistokes
+
 let length_unit_to_string = function
   | Meter -> "meters"
   | Kilometer -> "kilometers"
@@ -647,6 +655,14 @@ let flow_rate_unit_to_string = function
   | CubicFeetPerMinute -> "cubic feet per minute"
   | GallonsPerSecondUS -> "US gallons per second"
   | GallonsPerMinuteUS -> "US gallons per minute"
+
+let kinematic_viscosity_unit_to_string = function
+  | SquareMetersPerSecond -> "m²/s"
+  | SquareCentimetersPerSecond -> "cm²/s"
+  | SquareMillimetersPerSecond -> "mm²/s"
+  | SquareFeetPerSecond -> "ft²/s"
+  | Stokes -> "stokes"
+  | Centistokes -> "centistokes"
 
 (* Generic helper for linear conversions *)
 let convert_linear value from_unit to_unit to_base from_base = 
@@ -1107,3 +1123,14 @@ let to_cubic_meters_per_second = function
 
 let convert_flow_rate value from_unit to_unit =
   convert_linear value from_unit to_unit to_cubic_meters_per_second to_cubic_meters_per_second
+
+let to_square_meters_per_second = function
+  | SquareMetersPerSecond -> 1.0
+  | SquareCentimetersPerSecond -> 1e-4
+  | SquareMillimetersPerSecond -> 1e-6
+  | SquareFeetPerSecond -> 0.09290304
+  | Stokes -> 1e-4
+  | Centistokes -> 1e-6
+
+let convert_kinematic_viscosity value from_unit to_unit =
+  convert_linear value from_unit to_unit to_square_meters_per_second to_square_meters_per_second

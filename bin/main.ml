@@ -354,6 +354,20 @@ let run_test_equivalent_dose () =
   let v2 = 1.0 in
   print_conv v2 Rem Sievert (convert_equivalent_dose v2 Rem Sievert) equivalent_dose_unit_to_string
 
+let run_test_flow_rate () =
+  Printf.printf "\n--- Flow Rate Conversions ---\n";
+  let v = 1.0 in
+  print_conv v CubicMetersPerSecond LitersPerMinute (convert_flow_rate v CubicMetersPerSecond LitersPerMinute) flow_rate_unit_to_string;
+  let v2 = 1.0 in
+  print_conv v2 GallonsPerMinuteUS LitersPerSecond (convert_flow_rate v2 GallonsPerMinuteUS LitersPerSecond) flow_rate_unit_to_string
+
+let run_test_kinematic_viscosity () =
+  Printf.printf "\n--- Kinematic Viscosity Conversions ---\n";
+  let v = 1.0 in
+  print_conv v Stokes SquareMetersPerSecond (convert_kinematic_viscosity v Stokes SquareMetersPerSecond) kinematic_viscosity_unit_to_string;
+  let v2 = 100.0 in
+  print_conv v2 Centistokes SquareFeetPerSecond (convert_kinematic_viscosity v2 Centistokes SquareFeetPerSecond) kinematic_viscosity_unit_to_string
+
 let () = 
   run_test_length ();
   run_test_temp ();
@@ -394,4 +408,6 @@ let () =
   run_test_magnetic_field_strength ();
   run_test_radiation_exposure ();
   run_test_absorbed_dose ();
-  run_test_equivalent_dose ()
+  run_test_equivalent_dose ();
+  run_test_flow_rate ();
+  run_test_kinematic_viscosity ()

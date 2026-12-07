@@ -117,6 +117,10 @@ let () =
   assert_conv "absorbed rad->gy" 100.0 Rad Gray convert_absorbed_dose 1.0;
   assert_conv "equivalent sv->rem" 1.0 Sievert Rem convert_equivalent_dose 100.0;
   assert_conv "equivalent rem->sv" 100.0 Rem Sievert convert_equivalent_dose 1.0;
+  assert_conv "flowrate m3s->lpm" 1.0 CubicMetersPerSecond LitersPerMinute convert_flow_rate 60000.0;
+  assert_conv "flowrate gpmus->lps" 1.0 GallonsPerMinuteUS LitersPerSecond convert_flow_rate 0.0630901964;
+  assert_conv "kinematic viscosity st->m2s" 1.0 Stokes SquareMetersPerSecond convert_kinematic_viscosity 1e-4;
+  assert_conv "kinematic viscosity cst->m2s" 100.0 Centistokes SquareMetersPerSecond convert_kinematic_viscosity 1e-4;
 
   roundtrip "length" convert_length [Meter; Kilometer; Foot; Mile; Yard; NauticalMile; Inch; Millimeter; Centimeter; Decimeter; Micrometer; Nanometer] 42.0;
   roundtrip "temperature" convert_temp [Celsius; Fahrenheit; Kelvin; Rankine] 42.0;
@@ -158,5 +162,7 @@ let () =
   roundtrip "radiation exposure" convert_radiation_exposure [CoulombPerKilogram; MilliCoulombPerKilogram; MicroCoulombPerKilogram; Roentgen; Milliroentgen; Microroentgen; Kiloroentgen] 42.0;
   roundtrip "absorbed dose" convert_absorbed_dose [Gray; Milligray; Microgray; Kilogray; Rad; Millirad] 42.0;
   roundtrip "equivalent dose" convert_equivalent_dose [Sievert; Millisievert; Microsievert; Kilosievert; Rem; Millirem] 42.0;
+  roundtrip "flow rate" convert_flow_rate [CubicMetersPerSecond; CubicMetersPerMinute; CubicMetersPerHour; LitersPerSecond; LitersPerMinute; LitersPerHour; MillilitersPerSecond; CubicFeetPerSecond; CubicFeetPerMinute; GallonsPerSecondUS; GallonsPerMinuteUS] 42.0;
+  roundtrip "kinematic viscosity" convert_kinematic_viscosity [SquareMetersPerSecond; SquareCentimetersPerSecond; SquareMillimetersPerSecond; SquareFeetPerSecond; Stokes; Centistokes] 42.0;
 
   print_endline "All conversion tests passed."

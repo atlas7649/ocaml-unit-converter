@@ -22,6 +22,7 @@ A small, type-safe library for converting between different physical units.
 - Illuminance conversion (Lux, Foot-candles)
 - Magnetic flux density conversion (Tesla, Gauss)
 - Viscosity conversion (Pascal-seconds, Poise, Centipoise)
+- Kinematic viscosity conversion (Square meters/second, Square centimeters/second, Square millimeters/second, Square feet/second, Stokes, Centistokes)
 - Resistance conversion (Ohms, Kilohms, Megohms)
 - Luminous flux conversion (Lumens, Candela-steradians)
 - Power conversion (Watts, Kilowatts, Horsepower)
