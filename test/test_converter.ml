@@ -121,6 +121,9 @@ let () =
   assert_conv "flowrate gpmus->lps" 1.0 GallonsPerMinuteUS LitersPerSecond convert_flow_rate 0.0630901964;
   assert_conv "kinematic viscosity st->m2s" 1.0 Stokes SquareMetersPerSecond convert_kinematic_viscosity 1e-4;
   assert_conv "kinematic viscosity cst->m2s" 100.0 Centistokes SquareMetersPerSecond convert_kinematic_viscosity 1e-4;
+  assert_conv "luminous intensity cd->mcd" 1.0 Candela Millicandela convert_luminous_intensity 1000.0;
+  assert_conv "luminous intensity mcd->cd" 1000.0 Millicandela Candela convert_luminous_intensity 1.0;
+  assert_conv "luminous intensity kcd->cd" 1.0 Kilocandela Candela convert_luminous_intensity 1000.0;
 
   roundtrip "length" convert_length [Meter; Kilometer; Foot; Mile; Yard; NauticalMile; Inch; Millimeter; Centimeter; Decimeter; Micrometer; Nanometer] 42.0;
   roundtrip "temperature" convert_temp [Celsius; Fahrenheit; Kelvin; Rankine] 42.0;
@@ -164,5 +167,6 @@ let () =
   roundtrip "equivalent dose" convert_equivalent_dose [Sievert; Millisievert; Microsievert; Kilosievert; Rem; Millirem] 42.0;
   roundtrip "flow rate" convert_flow_rate [CubicMetersPerSecond; CubicMetersPerMinute; CubicMetersPerHour; LitersPerSecond; LitersPerMinute; LitersPerHour; MillilitersPerSecond; CubicFeetPerSecond; CubicFeetPerMinute; GallonsPerSecondUS; GallonsPerMinuteUS] 42.0;
   roundtrip "kinematic viscosity" convert_kinematic_viscosity [SquareMetersPerSecond; SquareCentimetersPerSecond; SquareMillimetersPerSecond; SquareFeetPerSecond; Stokes; Centistokes] 42.0;
+  roundtrip "luminous intensity" convert_luminous_intensity [Candela; Millicandela; Microcandela; Nanocandela; Kilocandela; Megacandela; Candlepower] 42.0;
 
   print_endline "All conversion tests passed."

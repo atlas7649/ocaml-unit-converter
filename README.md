@@ -45,6 +45,7 @@ A small, type-safe library for converting between different physical units.
 - Absorbed dose conversion (Grays, Rads)
 - Equivalent dose conversion (Sieverts, Rems)
 - Flow rate conversion (Cubic meters/second, Liters/minute, US gallons/minute, and more)
+- Luminous intensity conversion (Candelas, Millicandelas, Microcandelas, Nanocandelas, Kilocandelas, Megacandelas, Candlepower)
 
 ## Setup
 

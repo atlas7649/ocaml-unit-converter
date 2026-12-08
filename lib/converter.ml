@@ -331,6 +331,15 @@ type kinematic_viscosity_unit =
   | Stokes
   | Centistokes
 
+type luminous_intensity_unit =
+  | Candela
+  | Millicandela
+  | Microcandela
+  | Nanocandela
+  | Kilocandela
+  | Megacandela
+  | Candlepower
+
 let length_unit_to_string = function
   | Meter -> "meters"
   | Kilometer -> "kilometers"
@@ -663,6 +672,15 @@ let kinematic_viscosity_unit_to_string = function
   | SquareFeetPerSecond -> "ft²/s"
   | Stokes -> "stokes"
   | Centistokes -> "centistokes"
+
+let luminous_intensity_unit_to_string = function
+  | Candela -> "candelas"
+  | Millicandela -> "millicandelas"
+  | Microcandela -> "microcandelas"
+  | Nanocandela -> "nanocandelas"
+  | Kilocandela -> "kilocandelas"
+  | Megacandela -> "megacandelas"
+  | Candlepower -> "candlepower"
 
 (* Generic helper for linear conversions *)
 let convert_linear value from_unit to_unit to_base from_base = 
@@ -1134,3 +1152,15 @@ let to_square_meters_per_second = function
 
 let convert_kinematic_viscosity value from_unit to_unit =
   convert_linear value from_unit to_unit to_square_meters_per_second to_square_meters_per_second
+
+let to_candelas = function
+  | Candela -> 1.0
+  | Millicandela -> 0.001
+  | Microcandela -> 1e-6
+  | Nanocandela -> 1e-9
+  | Kilocandela -> 1000.0
+  | Megacandela -> 1000000.0
+  | Candlepower -> 1.0
+
+let convert_luminous_intensity value from_unit to_unit =
+  convert_linear value from_unit to_unit to_candelas to_candelas

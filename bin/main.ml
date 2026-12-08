@@ -368,6 +368,15 @@ let run_test_kinematic_viscosity () =
   let v2 = 100.0 in
   print_conv v2 Centistokes SquareFeetPerSecond (convert_kinematic_viscosity v2 Centistokes SquareFeetPerSecond) kinematic_viscosity_unit_to_string
 
+let run_test_luminous_intensity () =
+  Printf.printf "\n--- Luminous Intensity Conversions ---\n";
+  let v = 1.0 in
+  print_conv v Candela Millicandela (convert_luminous_intensity v Candela Millicandela) luminous_intensity_unit_to_string;
+  let v2 = 1000.0 in
+  print_conv v2 Millicandela Candela (convert_luminous_intensity v2 Millicandela Candela) luminous_intensity_unit_to_string;
+  let v3 = 1.0 in
+  print_conv v3 Kilocandela Candela (convert_luminous_intensity v3 Kilocandela Candela) luminous_intensity_unit_to_string
+
 let () = 
   run_test_length ();
   run_test_temp ();
@@ -410,4 +419,5 @@ let () =
   run_test_absorbed_dose ();
   run_test_equivalent_dose ();
   run_test_flow_rate ();
-  run_test_kinematic_viscosity ()
+  run_test_kinematic_viscosity ();
+  run_test_luminous_intensity ()
