@@ -174,6 +174,13 @@ type angular_velocity_unit =
   | RevolutionsPerMinute
   | RevolutionsPerSecond
 
+type angular_acceleration_unit =
+  | RadiansPerSecondSquared
+  | DegreesPerSecondSquared
+  | RevolutionsPerMinutePerSecond
+  | RevolutionsPerSecondSquared
+  | GradiansPerSecondSquared
+
 type density_unit =
   | KilogramPerCubicMeter
   | GramPerCubicCentimeter
@@ -515,6 +522,13 @@ let angular_velocity_unit_to_string = function
   | DegreesPerSecond -> "deg/s"
   | RevolutionsPerMinute -> "rpm"
   | RevolutionsPerSecond -> "rev/s"
+
+let angular_acceleration_unit_to_string = function
+  | RadiansPerSecondSquared -> "rad/s²"
+  | DegreesPerSecondSquared -> "deg/s²"
+  | RevolutionsPerMinutePerSecond -> "rpm/s"
+  | RevolutionsPerSecondSquared -> "rev/s²"
+  | GradiansPerSecondSquared -> "grad/s²"
 
 let density_unit_to_string = function
   | KilogramPerCubicMeter -> "kg/m³"
@@ -947,6 +961,16 @@ let to_radians_per_second = function
 
 let convert_angular_velocity value from_unit to_unit =
   convert_linear value from_unit to_unit to_radians_per_second to_radians_per_second
+
+let to_radians_per_second_squared = function
+  | RadiansPerSecondSquared -> 1.0
+  | DegreesPerSecondSquared -> 3.141592653589793 /. 180.0
+  | RevolutionsPerMinutePerSecond -> 2.0 *. 3.141592653589793 /. 60.0
+  | RevolutionsPerSecondSquared -> 2.0 *. 3.141592653589793
+  | GradiansPerSecondSquared -> 3.141592653589793 /. 200.0
+
+let convert_angular_acceleration value from_unit to_unit =
+  convert_linear value from_unit to_unit to_radians_per_second_squared to_radians_per_second_squared
 
 let to_kilograms_per_cubic_meter = function
   | KilogramPerCubicMeter -> 1.0

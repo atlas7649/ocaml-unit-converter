@@ -218,6 +218,13 @@ let run_test_angular_velocity () =
   let v2 = 1000.0 in
   print_conv v2 RevolutionsPerMinute RadiansPerSecond (convert_angular_velocity v2 RevolutionsPerMinute RadiansPerSecond) angular_velocity_unit_to_string
 
+let run_test_angular_acceleration () =
+  Printf.printf "\n--- Angular Acceleration Conversions ---\n";
+  let v = 1.0 in
+  print_conv v RadiansPerSecondSquared DegreesPerSecondSquared (convert_angular_acceleration v RadiansPerSecondSquared DegreesPerSecondSquared) angular_acceleration_unit_to_string;
+  let v2 = 1.0 in
+  print_conv v2 RevolutionsPerMinutePerSecond RadiansPerSecondSquared (convert_angular_acceleration v2 RevolutionsPerMinutePerSecond RadiansPerSecondSquared) angular_acceleration_unit_to_string
+
 let run_test_density () =
   Printf.printf "\n--- Density Conversions ---\n";
   let v = 1.0 in
@@ -404,6 +411,7 @@ let () =
   run_test_torque ();
   run_test_acceleration ();
   run_test_angular_velocity ();
+  run_test_angular_acceleration ();
   run_test_density ();
   run_test_voltage ();
   run_test_current ();

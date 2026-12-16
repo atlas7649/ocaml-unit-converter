@@ -34,6 +34,8 @@ let () =
   assert_conv "torque nm->pf" 1.0 NewtonMeter PoundFoot convert_torque 0.737562149;
   assert_conv "accel g->ms2" 1.0 StandardGravity MetersPerSecondSquared convert_acceleration 9.80665;
   assert_conv "angvel rpm->rads" 60.0 RevolutionsPerMinute RadiansPerSecond convert_angular_velocity 6.2831853;
+  assert_conv "angaccel degs2->rads2" 180.0 DegreesPerSecondSquared RadiansPerSecondSquared convert_angular_acceleration (2.0 *. 3.141592653589793);
+  assert_conv "angaccel rpms->rads2" 60.0 RevolutionsPerMinutePerSecond RadiansPerSecondSquared convert_angular_acceleration (2.0 *. 3.141592653589793);
   assert_conv "density gcm3->kgm3" 1.0 GramPerCubicCentimeter KilogramPerCubicMeter convert_density 1000.0;
   assert_conv "length mi->ft" 1.0 Mile Foot convert_length 5280.0;
   assert_conv "length yd->m" 1.0 Yard Meter convert_length 0.9144;
@@ -151,6 +153,7 @@ let () =
   roundtrip "torque" convert_torque [NewtonMeter; PoundFoot; KilogramMeter] 42.0;
   roundtrip "acceleration" convert_acceleration [MetersPerSecondSquared; FeetPerSecondSquared; StandardGravity; Gal] 42.0;
   roundtrip "angular velocity" convert_angular_velocity [RadiansPerSecond; DegreesPerSecond; RevolutionsPerMinute; RevolutionsPerSecond] 42.0;
+  roundtrip "angular acceleration" convert_angular_acceleration [RadiansPerSecondSquared; DegreesPerSecondSquared; RevolutionsPerMinutePerSecond; RevolutionsPerSecondSquared; GradiansPerSecondSquared] 42.0;
   roundtrip "density" convert_density [KilogramPerCubicMeter; GramPerCubicCentimeter; PoundPerCubicFoot; PoundPerUSGallon] 42.0;
   roundtrip "voltage" convert_voltage [Volt; Millivolt; Microvolt; Nanovolt; Kilovolt; Megavolt; Gigavolt] 42.0;
   roundtrip "current" convert_current [Ampere; Milliampere; Microampere; Nanoampere; Kiloampere; Megaampere; Gigaampere] 42.0;
