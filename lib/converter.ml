@@ -329,6 +329,10 @@ type flow_rate_unit =
   | CubicFeetPerMinute
   | GallonsPerSecondUS
   | GallonsPerMinuteUS
+  | GallonsPerHourUS
+  | GallonsPerSecondUK
+  | GallonsPerMinuteUK
+  | GallonsPerHourUK
 
 type kinematic_viscosity_unit =
   | SquareMetersPerSecond
@@ -678,6 +682,10 @@ let flow_rate_unit_to_string = function
   | CubicFeetPerMinute -> "cubic feet per minute"
   | GallonsPerSecondUS -> "US gallons per second"
   | GallonsPerMinuteUS -> "US gallons per minute"
+  | GallonsPerHourUS -> "US gallons per hour"
+  | GallonsPerSecondUK -> "UK gallons per second"
+  | GallonsPerMinuteUK -> "UK gallons per minute"
+  | GallonsPerHourUK -> "UK gallons per hour"
 
 let kinematic_viscosity_unit_to_string = function
   | SquareMetersPerSecond -> "m²/s"
@@ -1162,6 +1170,10 @@ let to_cubic_meters_per_second = function
   | CubicFeetPerMinute -> 0.028316846592 /. 60.0
   | GallonsPerSecondUS -> 0.003785411784
   | GallonsPerMinuteUS -> 0.003785411784 /. 60.0
+  | GallonsPerHourUS -> 0.003785411784 /. 3600.0
+  | GallonsPerSecondUK -> 0.00454609
+  | GallonsPerMinuteUK -> 0.00454609 /. 60.0
+  | GallonsPerHourUK -> 0.00454609 /. 3600.0
 
 let convert_flow_rate value from_unit to_unit =
   convert_linear value from_unit to_unit to_cubic_meters_per_second to_cubic_meters_per_second
