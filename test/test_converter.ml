@@ -126,6 +126,9 @@ let () =
   assert_conv "luminous intensity cd->mcd" 1.0 Candela Millicandela convert_luminous_intensity 1000.0;
   assert_conv "luminous intensity mcd->cd" 1000.0 Millicandela Candela convert_luminous_intensity 1.0;
   assert_conv "luminous intensity kcd->cd" 1.0 Kilocandela Candela convert_luminous_intensity 1000.0;
+  assert_conv "specific energy kcal/kg->j/kg" 1.0 KilocaloriePerKilogram JoulePerKilogram convert_specific_energy 4184.0;
+  assert_conv "specific energy cal/g->kj/kg" 1000.0 CaloriePerGram KilojoulePerKilogram convert_specific_energy 4184.0;
+  assert_conv "specific energy btu/lb->kj/kg" 1.0 BritishThermalUnitPerPound KilojoulePerKilogram convert_specific_energy 2.326;
 
   roundtrip "length" convert_length [Meter; Kilometer; Foot; Mile; Yard; NauticalMile; Inch; Millimeter; Centimeter; Decimeter; Micrometer; Nanometer] 42.0;
   roundtrip "temperature" convert_temp [Celsius; Fahrenheit; Kelvin; Rankine] 42.0;
@@ -168,8 +171,9 @@ let () =
   roundtrip "radiation exposure" convert_radiation_exposure [CoulombPerKilogram; MilliCoulombPerKilogram; MicroCoulombPerKilogram; Roentgen; Milliroentgen; Microroentgen; Kiloroentgen] 42.0;
   roundtrip "absorbed dose" convert_absorbed_dose [Gray; Milligray; Microgray; Kilogray; Rad; Millirad] 42.0;
   roundtrip "equivalent dose" convert_equivalent_dose [Sievert; Millisievert; Microsievert; Kilosievert; Rem; Millirem] 42.0;
-  roundtrip "flow rate" convert_flow_rate [CubicMetersPerSecond; CubicMetersPerMinute; CubicMetersPerHour; LitersPerSecond; LitersPerMinute; LitersPerHour; MillilitersPerSecond; CubicFeetPerSecond; CubicFeetPerMinute; GallonsPerSecondUS; GallonsPerMinuteUS] 42.0;
+  roundtrip "flow rate" convert_flow_rate [CubicMetersPerSecond; CubicMetersPerMinute; CubicMetersPerHour; LitersPerSecond; LitersPerMinute; LitersPerHour; MillilitersPerSecond; CubicFeetPerSecond; CubicFeetPerMinute; GallonsPerSecondUS; GallonsPerMinuteUS; GallonsPerHourUS; GallonsPerSecondUK; GallonsPerMinuteUK; GallonsPerHourUK] 42.0;
   roundtrip "kinematic viscosity" convert_kinematic_viscosity [SquareMetersPerSecond; SquareCentimetersPerSecond; SquareMillimetersPerSecond; SquareFeetPerSecond; Stokes; Centistokes] 42.0;
   roundtrip "luminous intensity" convert_luminous_intensity [Candela; Millicandela; Microcandela; Nanocandela; Kilocandela; Megacandela; Candlepower] 42.0;
+  roundtrip "specific energy" convert_specific_energy [JoulePerKilogram; KilojoulePerKilogram; CaloriePerGram; KilocaloriePerKilogram; BritishThermalUnitPerPound; WattHourPerKilogram; KilowattHourPerKilogram] 42.0;
 
   print_endline "All conversion tests passed."

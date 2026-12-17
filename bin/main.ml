@@ -384,6 +384,15 @@ let run_test_luminous_intensity () =
   let v3 = 1.0 in
   print_conv v3 Kilocandela Candela (convert_luminous_intensity v3 Kilocandela Candela) luminous_intensity_unit_to_string
 
+let run_test_specific_energy () =
+  Printf.printf "\n--- Specific Energy Conversions ---\n";
+  let v = 1.0 in
+  print_conv v KilocaloriePerKilogram JoulePerKilogram (convert_specific_energy v KilocaloriePerKilogram JoulePerKilogram) specific_energy_unit_to_string;
+  let v2 = 1000.0 in
+  print_conv v2 CaloriePerGram KilojoulePerKilogram (convert_specific_energy v2 CaloriePerGram KilojoulePerKilogram) specific_energy_unit_to_string;
+  let v3 = 1.0 in
+  print_conv v3 BritishThermalUnitPerPound KilojoulePerKilogram (convert_specific_energy v3 BritishThermalUnitPerPound KilojoulePerKilogram) specific_energy_unit_to_string
+
 let () = 
   run_test_length ();
   run_test_temp ();
@@ -428,4 +437,5 @@ let () =
   run_test_equivalent_dose ();
   run_test_flow_rate ();
   run_test_kinematic_viscosity ();
-  run_test_luminous_intensity ()
+  run_test_luminous_intensity ();
+  run_test_specific_energy ()

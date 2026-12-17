@@ -351,6 +351,15 @@ type luminous_intensity_unit =
   | Megacandela
   | Candlepower
 
+type specific_energy_unit =
+  | JoulePerKilogram
+  | KilojoulePerKilogram
+  | CaloriePerGram
+  | KilocaloriePerKilogram
+  | BritishThermalUnitPerPound
+  | WattHourPerKilogram
+  | KilowattHourPerKilogram
+
 let length_unit_to_string = function
   | Meter -> "meters"
   | Kilometer -> "kilometers"
@@ -703,6 +712,15 @@ let luminous_intensity_unit_to_string = function
   | Kilocandela -> "kilocandelas"
   | Megacandela -> "megacandelas"
   | Candlepower -> "candlepower"
+
+let specific_energy_unit_to_string = function
+  | JoulePerKilogram -> "J/kg"
+  | KilojoulePerKilogram -> "kJ/kg"
+  | CaloriePerGram -> "cal/g"
+  | KilocaloriePerKilogram -> "kcal/kg"
+  | BritishThermalUnitPerPound -> "BTU/lb"
+  | WattHourPerKilogram -> "Wh/kg"
+  | KilowattHourPerKilogram -> "kWh/kg"
 
 (* Generic helper for linear conversions *)
 let convert_linear value from_unit to_unit to_base from_base = 
@@ -1200,3 +1218,15 @@ let to_candelas = function
 
 let convert_luminous_intensity value from_unit to_unit =
   convert_linear value from_unit to_unit to_candelas to_candelas
+
+let to_joules_per_kilogram = function
+  | JoulePerKilogram -> 1.0
+  | KilojoulePerKilogram -> 1000.0
+  | CaloriePerGram -> 4184.0
+  | KilocaloriePerKilogram -> 4184.0
+  | BritishThermalUnitPerPound -> 2326.0
+  | WattHourPerKilogram -> 3600.0
+  | KilowattHourPerKilogram -> 3600000.0
+
+let convert_specific_energy value from_unit to_unit =
+  convert_linear value from_unit to_unit to_joules_per_kilogram to_joules_per_kilogram
