@@ -393,6 +393,15 @@ let run_test_specific_energy () =
   let v3 = 1.0 in
   print_conv v3 BritishThermalUnitPerPound KilojoulePerKilogram (convert_specific_energy v3 BritishThermalUnitPerPound KilojoulePerKilogram) specific_energy_unit_to_string
 
+let run_test_solid_angle () =
+  Printf.printf "\n--- Solid Angle Conversions ---\n";
+  let v = 1.0 in
+  print_conv v SquareDegree Steradian (convert_solid_angle v SquareDegree Steradian) solid_angle_unit_to_string;
+  let v2 = 1.0 in
+  print_conv v2 Spat Steradian (convert_solid_angle v2 Spat Steradian) solid_angle_unit_to_string;
+  let v3 = 1000.0 in
+  print_conv v3 Millisteradian Steradian (convert_solid_angle v3 Millisteradian Steradian) solid_angle_unit_to_string
+
 let () = 
   run_test_length ();
   run_test_temp ();
@@ -438,4 +447,5 @@ let () =
   run_test_flow_rate ();
   run_test_kinematic_viscosity ();
   run_test_luminous_intensity ();
-  run_test_specific_energy ()
+  run_test_specific_energy ();
+  run_test_solid_angle ()

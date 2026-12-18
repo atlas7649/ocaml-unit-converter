@@ -48,6 +48,7 @@ A small, type-safe library for converting between different physical units.
 - Flow rate conversion (Cubic meters/second, Liters/minute, US gallons/minute, and more)
 - Luminous intensity conversion (Candelas, Millicandelas, Microcandelas, Nanocandelas, Kilocandelas, Megacandelas, Candlepower)
 - Specific energy conversion (Joules/kilogram, Kilojoules/kilogram, Calories/gram, Kilocalories/kilogram, BTU/pound, Watt-hours/kilogram, Kilowatt-hours/kilogram)
+- Solid angle conversion (Steradians, Millisteradians, Microsteradians, Square degrees, Spats)
 
 ## Setup
 

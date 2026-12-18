@@ -360,6 +360,13 @@ type specific_energy_unit =
   | WattHourPerKilogram
   | KilowattHourPerKilogram
 
+type solid_angle_unit =
+  | Steradian
+  | Millisteradian
+  | Microsteradian
+  | SquareDegree
+  | Spat
+
 let length_unit_to_string = function
   | Meter -> "meters"
   | Kilometer -> "kilometers"
@@ -721,6 +728,13 @@ let specific_energy_unit_to_string = function
   | BritishThermalUnitPerPound -> "BTU/lb"
   | WattHourPerKilogram -> "Wh/kg"
   | KilowattHourPerKilogram -> "kWh/kg"
+
+let solid_angle_unit_to_string = function
+  | Steradian -> "steradians"
+  | Millisteradian -> "millisteradians"
+  | Microsteradian -> "microsteradians"
+  | SquareDegree -> "square degrees"
+  | Spat -> "spats"
 
 (* Generic helper for linear conversions *)
 let convert_linear value from_unit to_unit to_base from_base = 
@@ -1230,3 +1244,13 @@ let to_joules_per_kilogram = function
 
 let convert_specific_energy value from_unit to_unit =
   convert_linear value from_unit to_unit to_joules_per_kilogram to_joules_per_kilogram
+
+let to_steradians = function
+  | Steradian -> 1.0
+  | Millisteradian -> 0.001
+  | Microsteradian -> 1e-6
+  | SquareDegree -> (3.141592653589793 /. 180.0) *. (3.141592653589793 /. 180.0)
+  | Spat -> 4.0 *. 3.141592653589793
+
+let convert_solid_angle value from_unit to_unit =
+  convert_linear value from_unit to_unit to_steradians to_steradians
