@@ -132,6 +132,9 @@ let () =
   assert_conv "solid angle sqdeg->sr" 1.0 SquareDegree Steradian convert_solid_angle ((3.141592653589793 /. 180.0) *. (3.141592653589793 /. 180.0));
   assert_conv "solid angle spat->sr" 1.0 Spat Steradian convert_solid_angle (4.0 *. 3.141592653589793);
   assert_conv "solid angle msr->sr" 1000.0 Millisteradian Steradian convert_solid_angle 1.0;
+  assert_conv "momentum kgms->gcmss" 1.0 KilogramMeterPerSecond GramCentimeterPerSecond convert_momentum 100000.0;
+  assert_conv "momentum lbfts->ns" 1.0 PoundFootPerSecond NewtonSecond convert_momentum 0.138254954376;
+  assert_conv "momentum slugfts->kgms" 1.0 SlugFootPerSecond KilogramMeterPerSecond convert_momentum 4.4482216152605;
 
   roundtrip "length" convert_length [Meter; Kilometer; Foot; Mile; Yard; NauticalMile; Inch; Millimeter; Centimeter; Decimeter; Micrometer; Nanometer] 42.0;
   roundtrip "temperature" convert_temp [Celsius; Fahrenheit; Kelvin; Rankine] 42.0;
@@ -179,5 +182,6 @@ let () =
   roundtrip "luminous intensity" convert_luminous_intensity [Candela; Millicandela; Microcandela; Nanocandela; Kilocandela; Megacandela; Candlepower] 42.0;
   roundtrip "specific energy" convert_specific_energy [JoulePerKilogram; KilojoulePerKilogram; CaloriePerGram; KilocaloriePerKilogram; BritishThermalUnitPerPound; WattHourPerKilogram; KilowattHourPerKilogram] 42.0;
   roundtrip "solid angle" convert_solid_angle [Steradian; Millisteradian; Microsteradian; SquareDegree; Spat] 42.0;
+  roundtrip "momentum" convert_momentum [KilogramMeterPerSecond; GramCentimeterPerSecond; PoundFootPerSecond; NewtonSecond; SlugFootPerSecond] 42.0;
 
   print_endline "All conversion tests passed."

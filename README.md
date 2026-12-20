@@ -49,6 +49,7 @@ A small, type-safe library for converting between different physical units.
 - Luminous intensity conversion (Candelas, Millicandelas, Microcandelas, Nanocandelas, Kilocandelas, Megacandelas, Candlepower)
 - Specific energy conversion (Joules/kilogram, Kilojoules/kilogram, Calories/gram, Kilocalories/kilogram, BTU/pound, Watt-hours/kilogram, Kilowatt-hours/kilogram)
 - Solid angle conversion (Steradians, Millisteradians, Microsteradians, Square degrees, Spats)
+- Momentum conversion (Kilogram-meters/second, Gram-centimeters/second, Pound-feet/second, Newton-seconds, Slug-feet/second)
 
 ## Setup
 

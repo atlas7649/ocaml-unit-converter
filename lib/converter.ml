@@ -367,6 +367,13 @@ type solid_angle_unit =
   | SquareDegree
   | Spat
 
+type momentum_unit =
+  | KilogramMeterPerSecond
+  | GramCentimeterPerSecond
+  | PoundFootPerSecond
+  | NewtonSecond
+  | SlugFootPerSecond
+
 let length_unit_to_string = function
   | Meter -> "meters"
   | Kilometer -> "kilometers"
@@ -735,6 +742,13 @@ let solid_angle_unit_to_string = function
   | Microsteradian -> "microsteradians"
   | SquareDegree -> "square degrees"
   | Spat -> "spats"
+
+let momentum_unit_to_string = function
+  | KilogramMeterPerSecond -> "kg·m/s"
+  | GramCentimeterPerSecond -> "g·cm/s"
+  | PoundFootPerSecond -> "lb·ft/s"
+  | NewtonSecond -> "N·s"
+  | SlugFootPerSecond -> "slug·ft/s"
 
 (* Generic helper for linear conversions *)
 let convert_linear value from_unit to_unit to_base from_base = 
@@ -1254,3 +1268,13 @@ let to_steradians = function
 
 let convert_solid_angle value from_unit to_unit =
   convert_linear value from_unit to_unit to_steradians to_steradians
+
+let to_kilogram_meters_per_second = function
+  | KilogramMeterPerSecond -> 1.0
+  | GramCentimeterPerSecond -> 1e-5
+  | PoundFootPerSecond -> 0.138254954376
+  | NewtonSecond -> 1.0
+  | SlugFootPerSecond -> 4.4482216152605
+
+let convert_momentum value from_unit to_unit =
+  convert_linear value from_unit to_unit to_kilogram_meters_per_second to_kilogram_meters_per_second
