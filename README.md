@@ -66,6 +66,18 @@ Run the demonstration executable:
 dune exec ocaml-unit-converter
 ```
 
+Run a direct conversion:
+
+```sh
+dune exec ocaml-unit-converter -- length 100 meter kilometer
+```
+
+List the supported categories and unit names:
+
+```sh
+dune exec ocaml-unit-converter -- list
+```
+
 ## Usage
 
 Use the `Converter` module to perform conversions between units.
@@ -78,3 +90,12 @@ let () =
   Printf.printf "%.4f grams\n" (convert_mass 1000.0 Milligram Gram);
   Printf.printf "%.4f liters\n" (convert_volume 100.0 Centiliter Liter)
 ```
+
+The executable also supports direct conversions from the command line:
+
+```sh
+ocaml-unit-converter temperature 0 celsius fahrenheit
+ocaml-unit-converter mass 1000 gram kilogram
+```
+
+Unit names are case-insensitive versions of the library constructor names. With no arguments, the executable prints the built-in demonstrations.
