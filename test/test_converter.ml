@@ -121,6 +121,9 @@ let () =
   assert_conv "equivalent rem->sv" 100.0 Rem Sievert convert_equivalent_dose 1.0;
   assert_conv "flowrate m3s->lpm" 1.0 CubicMetersPerSecond LitersPerMinute convert_flow_rate 60000.0;
   assert_conv "flowrate gpmus->lps" 1.0 GallonsPerMinuteUS LitersPerSecond convert_flow_rate 0.0630901964;
+  assert_conv "flowrate gphus->lps" 1.0 GallonsPerHourUS LitersPerSecond convert_flow_rate 0.001051503273;
+  assert_conv "flowrate gpmuk->lps" 1.0 GallonsPerMinuteUK LitersPerSecond convert_flow_rate 0.0757681667;
+  assert_conv "flowrate gphuk->lps" 1.0 GallonsPerHourUK LitersPerSecond convert_flow_rate 0.001262802778;
   assert_conv "kinematic viscosity st->m2s" 1.0 Stokes SquareMetersPerSecond convert_kinematic_viscosity 1e-4;
   assert_conv "kinematic viscosity cst->m2s" 100.0 Centistokes SquareMetersPerSecond convert_kinematic_viscosity 1e-4;
   assert_conv "luminous intensity cd->mcd" 1.0 Candela Millicandela convert_luminous_intensity 1000.0;
